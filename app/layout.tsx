@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description: "An independent creative digital studio of five developers. We craft custom, audience-focused web experiences that feel familiar, meaningful, and memorable.",
     images: [
       {
-        url: "/hero-image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Five Folds Studio Showcase",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Five Folds - Independent Creative Digital Studio",
     description: "An independent creative digital studio of five developers. We craft custom, audience-focused web experiences that feel familiar, meaningful, and memorable.",
-    images: ["/hero-image.png"],
+    images: ["/og-image.png"],
   },
 };
 
