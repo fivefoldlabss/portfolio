@@ -8,26 +8,27 @@ import Container from "./container";
 import Heading from "./heading";
 import Subheading from "./subheading";
 import Link from "next/link";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function Hero() {
     const { scrollY } = useScroll();
-    const scale = useTransform(scrollY, [0, 400], [1, 0.90]);
+    const scale = useTransform(scrollY, [0, 400], [1, 0.95]);
 
     return (
         <div className="relative overflow-hidden">
             {/* Background Image Logic */}
-            <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 z-0 pointer-events-none">
                 <Image
                     src="/hero-background.png"
                     alt="Studio background"
                     fill
                     priority
-                    className="object-cover object-center opacity-25 dark:opacity-10"
+                    className="object-cover object-center opacity-45 dark:opacity-10"
                 />
+                <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-background to-transparent" />
             </div>
 
-            <Container className="relative z-10 pt-32 sm:pt-36 md:pt-40 pb-16 sm:pb-20 md:pb-28">
+            <Container className="relative z-10 pt-32 sm:pt-36 md:pt-40 pb-16">
                 <div className="max-w-4xl mx-auto text-left sm:text-center flex flex-col items-start sm:items-center">
 
                     <Heading as="h1" className="font-bold leading-tight tracking-tight">
@@ -54,7 +55,7 @@ export default function Hero() {
 
                 <motion.div
                     style={{ scale, transformOrigin: "top center" }}
-                    className="mt-12 sm:mt-16 md:mt-20 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-xl bg-neutral-100 dark:bg-neutral-900 aspect-[16/9] relative cursor-pointer"
+                    className="mt-12 sm:mt-16 md:mt-20 rounded-2xl overflow-hidden border-2 border-neutral-200 dark:border-neutral-700 shadow-xl bg-neutral-100 dark:bg-neutral-900 aspect-[16/9] relative cursor-pointer"
                 >
                     <Image
                         src="/hero-image.png"
