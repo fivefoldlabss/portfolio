@@ -16,8 +16,27 @@ const istokWeb = Istok_Web({
 });
 
 export const metadata: Metadata = {
-  title: "Five Folds",
-  description: "Five Folds application",
+  title: "Five Folds - Independent Creative Digital Studio",
+  description: "An independent creative digital studio of five developers. We craft custom, audience-focused web experiences that feel familiar, meaningful, and memorable.",
+  openGraph: {
+    title: "Five Folds - Independent Creative Digital Studio",
+    description: "An independent creative digital studio of five developers. We craft custom, audience-focused web experiences that feel familiar, meaningful, and memorable.",
+    images: [
+      {
+        url: "/hero-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Five Folds Studio Showcase",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Five Folds - Independent Creative Digital Studio",
+    description: "An independent creative digital studio of five developers. We craft custom, audience-focused web experiences that feel familiar, meaningful, and memorable.",
+    images: ["/hero-image.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
