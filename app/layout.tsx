@@ -16,6 +16,7 @@ const istokWeb = Istok_Web({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fivefolds.com"),
   title: "Five Folds - Independent Creative Digital Studio",
   description: "An independent creative digital studio of five developers. We craft custom, audience-focused web experiences that feel familiar, meaningful, and memorable.",
   openGraph: {

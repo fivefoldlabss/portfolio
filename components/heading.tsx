@@ -15,7 +15,7 @@ export default function Heading({
     return (
         <Component
             className={cn(
-                "text-3xl sm:text-5xl lg:text-6xl tracking-tight text-neutral-900 dark:text-neutral-100 font-istok font-bold",
+                "text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 dark:text-neutral-100 font-istok font-bold",
                 className
             )}
             {...props}
