@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Logo from "@/components/logo"
 import ThemeSwitcher from "@/components/theme-switcher"
-import Button from "@/components/button"
+import { buttonVariants } from "@/components/button"
 
 export default function Navbar() {
   return (
@@ -23,16 +23,13 @@ export default function Navbar() {
           <Link href="#contact" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
             Contact
           </Link>
-          <Link href="#about" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
-            About
-          </Link>
         </nav>
 
         {/* Right: Theme Switcher & Contact Us Button */}
         <div className="flex items-center justify-end gap-4 w-sm">
           <ThemeSwitcher />
-          <Link href="#contact">
-            <Button variant="primary">Contact Us</Button>
+          <Link href="#contact" className={buttonVariants("primary")}>
+            Contact Us
           </Link>
         </div>
       </div>

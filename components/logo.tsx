@@ -3,8 +3,8 @@ import Link from "next/link"
 
 export default function Logo() {
     return (
-        <Link href={"/"} className={cn("flex items-center gap-1")}>
-            <LogoIcon />
+        <Link href={"/"} aria-label="Five Folds home" className={cn("flex items-center gap-1")}>
+            <LogoIcon aria-hidden="true" />
             {/* <span className="text-md text-neutral-600">FoldFive</span> */}
         </Link>
     )
