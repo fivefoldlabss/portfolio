@@ -15,8 +15,18 @@ const istokWeb = Istok_Web({
   subsets: ["latin"],
 });
 
+const getURL = () => {
+  let url =
+    process?.env?.NEXT_PUBLIC_SITE_URL ??
+    process?.env?.VERCEL_URL ??
+    'http://localhost:3000';
+  url = url.startsWith('http') ? url : `https://${url}`;
+  url = url.endsWith('/') ? url.slice(0, -1) : url;
+  return url;
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fivefolds.com"),
+  metadataBase: new URL(getURL()),
   title: "Five Folds - Independent Creative Digital Studio",
   description: "An independent creative digital studio of five developers. We craft custom, audience-focused web experiences that feel familiar, meaningful, and memorable.",
   openGraph: {
