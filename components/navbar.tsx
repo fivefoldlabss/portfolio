@@ -1,7 +1,30 @@
+"use client"
+
+import type { MouseEvent } from "react"
 import Link from "next/link"
 import Logo from "@/components/logo"
 import ThemeSwitcher from "@/components/theme-switcher"
 import { buttonVariants } from "@/components/button"
+
+const NAV_LINKS = [
+  { href: "#process", label: "Process" },
+  { href: "#why-us", label: "Why Us" },
+  { href: "#contact", label: "Contact" },
+] as const
+
+function handleSectionClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
+  if (!href.startsWith("#")) return
+
+  const target = document.getElementById(href.slice(1))
+  if (!target) return
+
+  event.preventDefault()
+  target.scrollIntoView({ behavior: "smooth" })
+
+  if (window.location.hash !== href) {
+    window.history.pushState(null, "", href)
+  }
+}
 
 export default function Navbar() {
   return (
@@ -14,21 +37,26 @@ export default function Navbar() {
 
         {/* Middle: Navigation Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600 dark:text-neutral-300">
-          <Link href="#process" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
-            Process
-          </Link>
-          <Link href="#why-us" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
-            Why Us
-          </Link>
-          <Link href="#contact" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
-            Contact
-          </Link>
+          {NAV_LINKS.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={(event) => handleSectionClick(event, href)}
+              className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
         {/* Right: Theme Switcher & Contact Us Button */}
         <div className="flex items-center justify-end gap-4 w-sm">
           <ThemeSwitcher />
-          <Link href="#contact" className={buttonVariants("primary")}>
+          <Link
+            href="#contact"
+            onClick={(event) => handleSectionClick(event, "#contact")}
+            className={buttonVariants("primary")}
+          >
             Contact Us
           </Link>
         </div>
