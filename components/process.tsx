@@ -8,7 +8,7 @@ import VerifyApproveIllustration from "./illustrations/verify-approve";
 
 export default function Process() {
     return (
-        <section id="process" className="">
+        <section id="process" className="py-16">
             <Container>
                 <div className="max-w-4xl mx-auto text-left sm:text-center flex flex-col items-start sm:items-center mb-16">
                     <Heading as="h2" className="font-bold leading-tight tracking-tight">

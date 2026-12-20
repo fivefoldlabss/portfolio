@@ -28,7 +28,7 @@ export default function Hero() {
                 <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-background to-transparent" />
             </div>
 
-            <Container className="relative z-10 pt-32 sm:pt-36 md:pt-40 pb-16">
+            <Container className="relative z-10 pt-32 sm:pt-36 md:pt-40">
                 <div className="max-w-4xl mx-auto text-left sm:text-center flex flex-col items-start sm:items-center">
 
                     <Heading as="h1" className="font-bold leading-tight tracking-tight">
@@ -55,7 +55,7 @@ export default function Hero() {
 
                 <motion.div
                     style={{ scale, transformOrigin: "top center" }}
-                    className="mt-12 sm:mt-16 md:mt-20 rounded-2xl overflow-hidden border-2 border-neutral-200 dark:border-neutral-700 shadow-xl bg-neutral-100 dark:bg-neutral-900 aspect-[16/9] relative cursor-pointer"
+                    className="mt-12 sm:mt-16 md:mt-20 rounded-2xl overflow-hidden border-2 border-neutral-300 dark:border-neutral-700 shadow-xl bg-neutral-100 dark:bg-neutral-900 aspect-[16/9] relative cursor-pointer"
                 >
                     <Image
                         src="/hero-image.png"

@@ -13,7 +13,6 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 export default function Card({
     title,
     description,
-    icon,
     image,
     imageAlt,
     className,
