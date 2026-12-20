@@ -1,6 +1,7 @@
 import Hero from '@/components/hero'
 import Process from '@/components/process'
 import WhyUs from '@/components/why-us'
+import Footer from '@/components/footer'
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <Process />
       <WhyUs />
+      <Footer />
     </div>
   )
 }

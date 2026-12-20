@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${istokWeb.variable} h-full antialiased`}
+      className={`${manrope.variable} ${istokWeb.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col font-sans relative">
         <ThemeProvider
