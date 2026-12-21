@@ -3,8 +3,9 @@ import Container from "./container";
 import Heading from "./heading";
 import Subheading from "./subheading";
 import BentoCard from "./bento-card";
-
-const chips = ["Custom Typography", "Responsive Layout", "Tailwind v4", "Design Tokens", "Dark Mode"];
+import BentoButton from "./bento-button";
+import ChipList from "./chip-list";
+import TeamButtons from "./team-buttons";
 
 const tiles = [
     { icon: FileText, label: "Brand Narrative" },
@@ -32,16 +33,7 @@ export default function WhyUs() {
                     {/* Tall dark card */}
                     <BentoCard variant="dark" className="min-h-96 md:min-h-125 lg:min-h-0 lg:col-span-2 lg:row-span-2 p-5">
                         <div className="flex flex-col h-full justify-between gap-6">
-                            <div className="rounded-xl bg-neutral-200 p-3 flex flex-col items-center gap-1.5">
-                                {chips.map((chip, i) => (
-                                    <div
-                                        key={chip}
-                                        className={`w-full max-w-[220px] rounded-md px-3 py-1.5 text-center text-[10px] ${i === 2 ? "bg-neutral-900 text-white" : "bg-white text-neutral-700"}`}
-                                    >
-                                        {chip}
-                                    </div>
-                                ))}
-                            </div>
+                            <ChipList />
                             <div>
                                 <h3 className="font-istok text-2xl leading-tight text-white">
                                     Lightning Fast<br />Performance
@@ -49,9 +41,9 @@ export default function WhyUs() {
                                 <p className="mt-3 text-xs leading-relaxed text-neutral-400">
                                     Optimized with Next.js App Router and Turbopack for instant page transitions and superior core web vitals.
                                 </p>
-                                <button className="mt-4 rounded-full bg-white px-4 py-2 text-[11px] font-medium text-neutral-900">
+                                <BentoButton className="mt-4 rounded-full px-4 py-2 text-[11px] font-medium hover:bg-neutral-700 hover:ring-1 hover:ring-white/30">
                                     Learn more
-                                </button>
+                                </BentoButton>
                             </div>
                         </div>
                     </BentoCard>
@@ -96,12 +88,7 @@ export default function WhyUs() {
                                 <p className="text-[11px] leading-relaxed">
                                     No significant deviations from the plan. Every detail is approved before we ship.
                                 </p>
-                                <button className="mt-2 w-full rounded-md border border-neutral-300 bg-white py-1.5 text-[10px]">
-                                    Meet the team
-                                </button>
-                                <button className="mt-1.5 w-full rounded-md bg-neutral-900 py-1.5 text-[10px] text-white">
-                                    Start a project
-                                </button>
+                                <TeamButtons />
                             </div>
                         </div>
                     </BentoCard>
@@ -135,9 +122,9 @@ export default function WhyUs() {
                             <p className="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
                                 Production-grade code architecture, robust type safety with TypeScript, and maintainable modular components designed to grow effortlessly with your business.
                             </p>
-                            <button className="w-full rounded-md bg-neutral-900 py-2 text-[11px] text-white dark:bg-white dark:text-neutral-900">
+                            <BentoButton tone="dark" className="w-full rounded-md border border-neutral-300 py-2 text-[11px]">
                                 Built to endure
-                            </button>
+                            </BentoButton>
                             <div className="space-y-2">
                                 {files.map((file) => (
                                     <div

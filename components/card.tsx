@@ -27,7 +27,7 @@ export default function Card({
         <div
             className={cn(
                 "rounded-xl flex flex-col overflow-hidden transition-all duration-300",
-                "bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-neutral-700",
+                "bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 shadow-xl hover:border-neutral-300 dark:hover:border-neutral-700",
                 className
             )}
             {...props}
