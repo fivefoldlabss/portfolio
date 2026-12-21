@@ -1,9 +1,12 @@
 "use client";
 
 import { useActionState, useId, useState } from "react";
-import { AlertCircle, ArrowUpRight, CheckCircle2, Send } from "lucide-react";
-import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
-import Button, { buttonVariants } from "./button";
+import { AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import {
+  submitContactForm,
+  type ContactFormState,
+} from "@/app/actions/contact";
+import Button, { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const initialState: ContactFormState = {
@@ -140,10 +143,7 @@ export default function ContactForm() {
             )}
           />
           {state.fieldErrors?.name && (
-            <p
-              id={`${nameId}-error`}
-              className="text-xs text-red-600"
-            >
+            <p id={`${nameId}-error`} className="text-xs text-red-600">
               {state.fieldErrors.name}
             </p>
           )}
@@ -176,10 +176,7 @@ export default function ContactForm() {
             )}
           />
           {state.fieldErrors?.email && (
-            <p
-              id={`${emailId}-error`}
-              className="text-xs text-red-600"
-            >
+            <p id={`${emailId}-error`} className="text-xs text-red-600">
               {state.fieldErrors.email}
             </p>
           )}
@@ -192,9 +189,7 @@ export default function ContactForm() {
           className="text-xs font-medium text-neutral-700 ml-0.5"
         >
           Subject{" "}
-          <span className="text-neutral-400 font-normal">
-            (Optional)
-          </span>
+          <span className="text-neutral-400 font-normal">(Optional)</span>
         </label>
         <input
           id={subjectId}
@@ -214,10 +209,7 @@ export default function ContactForm() {
           )}
         />
         {state.fieldErrors?.subject && (
-          <p
-            id={`${subjectId}-error`}
-            className="text-xs text-red-600"
-          >
+          <p id={`${subjectId}-error`} className="text-xs text-red-600">
             {state.fieldErrors.subject}
           </p>
         )}
@@ -251,10 +243,7 @@ export default function ContactForm() {
           )}
         />
         {state.fieldErrors?.message && (
-          <p
-            id={`${messageId}-error`}
-            className="text-xs text-red-600"
-          >
+          <p id={`${messageId}-error`} className="text-xs text-red-600">
             {state.fieldErrors.message}
           </p>
         )}
@@ -296,7 +285,16 @@ export default function ContactForm() {
           </div>
         )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+      <div className="flex flex-col gap-3 pt-1">
+        <Button
+          type="submit"
+          variant="primary"
+          disabled={pending}
+          className="w-full justify-between rounded-lg px-4 py-2.5 text-sm font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span>{pending ? "Sending..." : "Send Message"}</span>
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Button>
         <p className="text-xs text-neutral-500">
           Or email{" "}
           <a
@@ -306,15 +304,6 @@ export default function ContactForm() {
             fivefoldlabs@gmail.com
           </a>
         </p>
-        <Button
-          type="submit"
-          variant="primary"
-          disabled={pending}
-          className="w-full sm:w-auto text-xs sm:text-sm font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <span>{pending ? "Sending..." : "Send Message"}</span>
-          <Send className="w-3.5 h-3.5" aria-hidden="true" />
-        </Button>
       </div>
     </form>
   );

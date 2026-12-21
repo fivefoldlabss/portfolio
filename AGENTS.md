@@ -1,95 +1,61 @@
-# Five Folds — Project Technical Documentation
-
-This document outlines the architecture, tech stack, components, and configuration details for the **Five Folds** project.
-
----
+# Five Folds — Project Documentation
 
 ## Tech Stack
 
-- **Framework**: [Next.js 16.5.3](https://nextjs.org/) (App Router, Turbopack)
-- **UI Library**: [React 19.3.1](https://react.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (`@import "tailwindcss"`, custom variant support)
-- **Animations**: [Motion for React (`motion/react`)](https://motion.dev/)
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
+- **UI**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations**: [Motion](https://motion.dev/) (`motion/react`)
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Theme**: Light mode only
-- **Class Merging**: `clsx` & `tailwind-merge` (via `cn` utility)
+- **Utilities**: `clsx` + `tailwind-merge` via `cn()` in `lib/utils.ts`
 - **Package Manager**: [Bun](https://bun.sh/)
-
----
 
 ## Project Structure
 
 ```text
-├── app/
-│   ├── globals.css        # Global CSS with Tailwind v4 imports & theme variables
-│   ├── layout.tsx         # Root layout with Navbar integration
-│   └── page.tsx           # Home page integrating Hero, Process, and Why Us sections
-├── components/
-│   ├── button.tsx         # Reusable Button component (primary & secondary variants)
-│   ├── card.tsx           # Reusable Card component supporting icons and illustrations
-│   ├── container.tsx      # Responsive max-width container component
-│   ├── heading.tsx        # Flexible heading component (h1-h6)
-│   ├── hero.tsx           # Hero section with scroll animations and background imagery
-│   ├── logo.tsx           # Logo and LogoIcon SVG components with dark/light mode fill
-│   ├── navbar.tsx         # Sticky navigation bar with anchor links & CTA
-│   ├── process.tsx        # Process section highlighting build & execution workflow
-│   ├── subheading.tsx     # Subheading text component
+app/
+  actions/
+    contact.ts          # Server action for contact form validation/submission
+  globals.css           # Tailwind v4 import and theme tokens
+  layout.tsx            # Root layout (fonts, metadata, navbar)
+  page.tsx              # Home page composition
 
-│   ├── why-us.tsx         # Why Us section showcasing core values and differentiators
-│   └── illustrations/
-│       ├── reason-plan.tsx      # Reason & Plan visual illustration
-│       ├── take-action.tsx      # Take Action visual illustration
-│       └── verify-approve.tsx   # Verify & Approve visual illustration
-├── lib/
-│   └── utils.ts           # Class merging helper (`cn`)
-├── package.json           # Dependencies and scripts
-└── agents.md              # Project technical documentation (this file)
+components/
+  layout/
+    navbar.tsx          # Sticky top navigation
+    footer.tsx          # Site footer
+  sections/
+    hero.tsx            # Hero section with scroll animation
+    process.tsx         # Process/workflow section
+    contact/
+      index.tsx         # Contact section wrapper
+      contact-form.tsx  # Client contact form with server action state
+    why-us/
+      index.tsx         # "Why Us" bento section
+      bento-card.tsx    # Bento card container
+      bento-button.tsx  # Small button used in bento cards
+      chip-list.tsx     # Interactive chip list
+      team-buttons.tsx  # Interactive team CTA buttons
+  ui/
+    button.tsx          # Shared button styles/component
+    container.tsx       # Max-width page container
+    heading.tsx         # Heading primitive
+    subheading.tsx      # Subheading primitive
+    logo.tsx            # Brand logo SVG
+
+lib/
+  utils.ts              # cn() class merge helper
+
+public/                 # Static images/assets
 ```
 
----
+## Notes
 
-## Component Details
-
-### 1. `Logo` & `LogoIcon` ([components/logo.tsx](components/logo.tsx))
-- Renders the brand vector graphic using SVG.
-- Renders the brand vector graphic using SVG with a fixed light-mode fill.
-
-### 2. `Navbar` ([components/navbar.tsx](components/navbar.tsx))
-- Sticky header with background blur (`backdrop-blur-md`).
-- **Left**: Brand logo (`Logo`).
-- **Middle**: Navigation anchor links (`Process`, `Why Us`, `Contact`, `About`) with smooth hover state transitions.
-- **Right**: A primary `Button` for "Contact Us".
-
-### 3. `Hero` ([components/hero.tsx](components/hero.tsx))
-- Features scroll-driven scale transforms using `motion/react` (`useScroll`, `useTransform`).
-- Integrates background imagery with dynamic opacity for light/dark mode and smooth gradients.
-
-### 4. `Process` ([components/process.tsx](components/process.tsx))
-- Showcases the three-step operational workflow: *Reason & Plan*, *Take Action*, and *Verify & Approve*.
-- Utilizes custom SVG illustrations (`ReasonPlanIllustration`, `TakeActionIllustration`, `VerifyApproveIllustration`) inside responsive cards.
-
-### 5. `WhyUs` ([components/why-us.tsx](components/why-us.tsx))
-- Highlights studio differentiators (Lightning Fast Performance, Craft & Story, Five Senior Developers, etc.) using Lucide icons and grid layout cards.
-
-### 6. `Card` ([components/card.tsx](components/card.tsx))
-- Flexible container component supporting icons, illustrations, custom titles, descriptions, and custom styling overrides via `cn()`.
-
-### 7. Layout & Typographic Primitives
-- `Container` ([components/container.tsx](components/container.tsx)): Standardized responsive container wrapper.
-- `Heading` ([components/heading.tsx](components/heading.tsx)): Semantic heading component supporting polymorphic `as` tags.
-- `Subheading` ([components/subheading.tsx](components/subheading.tsx)): Styled subtitle typography component.
-
-### 8. `Button` ([components/button.tsx](components/button.tsx))
-- Reusable component supporting `variant="primary"` and `variant="secondary"`.
-- Utilizes `cn()` for merging custom class names and responsive variant styles.
-
----
-
-## Styling & Theming
-
-- **Tailwind v4 Setup**: Defined in [app/globals.css](app/globals.css) using CSS custom properties (`--background`, `--foreground`).
-- **Light Mode Only**: The site uses a fixed light color palette.
-- **Animations**: Fluid scroll and interactive animations powered by `motion/react`.
+- The home page is composed from section components in `app/page.tsx`.
+- Shared visual primitives live in `components/ui`.
+- Section-specific components are colocated under `components/sections`.
+- The contact form posts to the `submitContactForm` server action in `app/actions/contact.ts`.
+- If `RESEND_API_KEY` is not configured, the contact action falls back to a mailto flow (and logs submissions in development).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
