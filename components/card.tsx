@@ -63,7 +63,7 @@ export default function Card({
                                 </span>
                                 <div className="min-w-0">
                                     {title && (
-                                        <h3 className="font-serif text-xl leading-tight tracking-tight drop-shadow-sm">
+                                        <h3 className="font-istok text-xl leading-tight tracking-tight drop-shadow-sm">
                                             {title}
                                         </h3>
                                     )}

@@ -43,7 +43,7 @@ export default function WhyUs() {
                                 ))}
                             </div>
                             <div>
-                                <h3 className="font-serif text-2xl leading-tight text-white">
+                                <h3 className="font-istok text-2xl leading-tight text-white">
                                     Lightning Fast<br />Performance
                                 </h3>
                                 <p className="mt-3 text-xs leading-relaxed text-neutral-400">
@@ -71,7 +71,7 @@ export default function WhyUs() {
                                 ))}
                             </div>
                             <div>
-                                <h3 className="font-serif text-base leading-tight">
+                                <h3 className="font-istok text-base leading-tight">
                                     Uncompromising Craft &amp; Story
                                 </h3>
                                 <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-neutral-600 dark:text-neutral-400">
@@ -85,7 +85,7 @@ export default function WhyUs() {
                     <BentoCard variant="dark" className="min-h-72 lg:min-h-0 lg:col-span-3 p-5">
                         <div className="flex flex-col h-full justify-between gap-5 lg:flex-row lg:items-end">
                             <div>
-                                <h3 className="font-serif text-2xl leading-tight text-white">
+                                <h3 className="font-istok text-2xl leading-tight text-white">
                                     Five Senior<br />Developers
                                 </h3>
                                 <p className="mt-2 max-w-xs text-[11px] leading-relaxed text-neutral-400">
@@ -119,7 +119,7 @@ export default function WhyUs() {
                                 </div>
                             </div>
                             <div className="relative">
-                                <h3 className="font-serif text-2xl leading-tight">
+                                <h3 className="font-istok text-2xl leading-tight">
                                     Impeccable<br />Design System
                                 </h3>
                                 <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">

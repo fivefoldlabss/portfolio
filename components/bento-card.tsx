@@ -33,7 +33,7 @@ export default function BentoCard({
                     <div>
                         {title && (
                             <h3 className={cn(
-                                "font-serif text-xl sm:text-2xl leading-tight mb-2 tracking-tight",
+                                "font-istok text-xl sm:text-2xl leading-tight mb-2 tracking-tight",
                                 dark ? "text-white" : "text-neutral-900 dark:text-neutral-100"
                             )}>
                                 {title}
