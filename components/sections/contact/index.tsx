@@ -1,6 +1,6 @@
-import Container from "./container";
-import Heading from "./heading";
-import Subheading from "./subheading";
+import Container from "@/components/ui/container";
+import Heading from "@/components/ui/heading";
+import Subheading from "@/components/ui/subheading";
 import ContactForm from "./contact-form";
 
 export default function Contact() {
@@ -12,7 +12,8 @@ export default function Contact() {
             Get in Touch
           </Heading>
           <Subheading className="text-left sm:text-center max-w-3xl">
-            Have a project in mind or a question for our team? Send us a message and we&apos;ll get back to you shortly.
+            Have a project in mind or a question for our team? Send us a message
+            and we&apos;ll get back to you shortly.
           </Subheading>
         </div>
 

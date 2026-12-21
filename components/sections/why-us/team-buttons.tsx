@@ -3,14 +3,15 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-const base =
+const BASE =
   "w-full cursor-pointer rounded-md py-1.5 text-[10px] transition-colors duration-200";
+const LIGHT = "border border-neutral-300 bg-white text-neutral-900";
+const DARK = "border border-transparent bg-neutral-900 text-white";
 
-const lightTone = "border border-neutral-300 bg-white text-neutral-900";
-const darkTone = "border border-transparent bg-neutral-900 text-white";
+type TeamButtonKey = "meet" | "start";
 
 export default function TeamButtons() {
-  const [hovered, setHovered] = useState<"meet" | "start" | null>(null);
+  const [hovered, setHovered] = useState<TeamButtonKey | null>(null);
   const active = hovered ?? "start";
 
   return (
@@ -21,14 +22,14 @@ export default function TeamButtons() {
       <button
         type="button"
         onMouseEnter={() => setHovered("meet")}
-        className={cn(base, active === "meet" ? darkTone : lightTone)}
+        className={cn(BASE, active === "meet" ? DARK : LIGHT)}
       >
         Meet the team
       </button>
       <button
         type="button"
         onMouseEnter={() => setHovered("start")}
-        className={cn(base, active === "start" ? darkTone : lightTone)}
+        className={cn(BASE, active === "start" ? DARK : LIGHT)}
       >
         Start a project
       </button>

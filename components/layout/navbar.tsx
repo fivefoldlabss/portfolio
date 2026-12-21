@@ -1,27 +1,30 @@
-"use client"
+"use client";
 
-import type { MouseEvent } from "react"
-import Link from "next/link"
-import Logo from "@/components/logo"
-import { buttonVariants } from "@/components/button"
+import type { MouseEvent } from "react";
+import Link from "next/link";
+import Logo from "@/components/ui/logo";
+import { buttonVariants } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { href: "#process", label: "Process" },
   { href: "#why-us", label: "Why Us" },
   { href: "#contact", label: "Contact" },
-] as const
+] as const;
 
-function handleSectionClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
-  if (!href.startsWith("#")) return
+function handleSectionClick(
+  event: MouseEvent<HTMLAnchorElement>,
+  href: string
+) {
+  if (!href.startsWith("#")) return;
 
-  const target = document.getElementById(href.slice(1))
-  if (!target) return
+  const target = document.getElementById(href.slice(1));
+  if (!target) return;
 
-  event.preventDefault()
-  target.scrollIntoView({ behavior: "smooth" })
+  event.preventDefault();
+  target.scrollIntoView({ behavior: "smooth" });
 
   if (window.location.hash !== href) {
-    window.history.pushState(null, "", href)
+    window.history.pushState(null, "", href);
   }
 }
 
@@ -29,12 +32,10 @@ export default function Navbar() {
   return (
     <header className="absolute top-0 left-0 right-0 z-50 w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Left: Logo */}
         <div className="flex items-center w-sm">
           <Logo />
         </div>
 
-        {/* Middle: Navigation Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
           {NAV_LINKS.map(({ href, label }) => (
             <Link
@@ -48,7 +49,6 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Contact Us Button */}
         <div className="flex items-center justify-end gap-4 w-sm">
           <Link
             href="#contact"
@@ -60,5 +60,5 @@ export default function Navbar() {
         </div>
       </div>
     </header>
-  )
+  );
 }

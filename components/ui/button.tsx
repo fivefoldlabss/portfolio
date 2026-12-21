@@ -1,26 +1,26 @@
-import { cn } from '@/lib/utils'
-import React from 'react'
+import { cn } from "@/lib/utils";
+import React from "react";
 
-type ButtonVariant = "primary" | "secondary"
+type ButtonVariant = "primary" | "secondary";
 
 export function buttonVariants(variant: ButtonVariant = "primary") {
   return cn(
-    "inline-flex items-center justify-center px-2 py-1 rounded-md text-xs transition-colors cursor-pointer",
-    variant === "primary" && "bg-black text-white hover:opacity-90 transition-all duration-300",
+    "inline-flex items-center justify-center px-2 py-1 rounded-md text-xs transition-all duration-300 cursor-pointer",
+    variant === "primary" && "bg-black text-white hover:opacity-90",
     variant === "secondary" && "text-neutral-900 hover:bg-neutral-100"
-  )
+  );
 }
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-    variant?: ButtonVariant
+  variant?: ButtonVariant;
 }
 
 export default function Button({
-    children,
-    className,
-    variant = "primary",
-    type = "button",
-    ...props
+  children,
+  className,
+  variant = "primary",
+  type = "button",
+  ...props
 }: ButtonProps) {
   return (
     <button
@@ -30,5 +30,5 @@ export default function Button({
     >
       {children}
     </button>
-  )
+  );
 }

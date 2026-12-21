@@ -2,8 +2,11 @@
 
 import { useActionState, useId, useState } from "react";
 import { AlertCircle, ArrowUpRight, CheckCircle2, Send } from "lucide-react";
-import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
-import Button, { buttonVariants } from "./button";
+import {
+  submitContactForm,
+  type ContactFormState,
+} from "@/app/actions/contact";
+import Button, { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const initialState: ContactFormState = {
@@ -140,10 +143,7 @@ export default function ContactForm() {
             )}
           />
           {state.fieldErrors?.name && (
-            <p
-              id={`${nameId}-error`}
-              className="text-xs text-red-600"
-            >
+            <p id={`${nameId}-error`} className="text-xs text-red-600">
               {state.fieldErrors.name}
             </p>
           )}
@@ -176,10 +176,7 @@ export default function ContactForm() {
             )}
           />
           {state.fieldErrors?.email && (
-            <p
-              id={`${emailId}-error`}
-              className="text-xs text-red-600"
-            >
+            <p id={`${emailId}-error`} className="text-xs text-red-600">
               {state.fieldErrors.email}
             </p>
           )}
@@ -192,9 +189,7 @@ export default function ContactForm() {
           className="text-xs font-medium text-neutral-700 ml-0.5"
         >
           Subject{" "}
-          <span className="text-neutral-400 font-normal">
-            (Optional)
-          </span>
+          <span className="text-neutral-400 font-normal">(Optional)</span>
         </label>
         <input
           id={subjectId}
@@ -214,10 +209,7 @@ export default function ContactForm() {
           )}
         />
         {state.fieldErrors?.subject && (
-          <p
-            id={`${subjectId}-error`}
-            className="text-xs text-red-600"
-          >
+          <p id={`${subjectId}-error`} className="text-xs text-red-600">
             {state.fieldErrors.subject}
           </p>
         )}
@@ -251,10 +243,7 @@ export default function ContactForm() {
           )}
         />
         {state.fieldErrors?.message && (
-          <p
-            id={`${messageId}-error`}
-            className="text-xs text-red-600"
-          >
+          <p id={`${messageId}-error`} className="text-xs text-red-600">
             {state.fieldErrors.message}
           </p>
         )}
