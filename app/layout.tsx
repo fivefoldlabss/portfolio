@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Istok_Web } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/provider/theme-provider";
 import Navbar from "@/components/navbar";
 
 const manrope = Manrope({
@@ -54,19 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${manrope.variable} ${istokWeb.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col font-sans relative">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <Navbar />
-          {children}
-        </ThemeProvider>
+        <Navbar />
+        {children}
       </body>
     </html>
   );

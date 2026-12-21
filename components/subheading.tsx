@@ -9,7 +9,7 @@ export default function Subheading({
     return (
         <p
             className={cn(
-                "text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed font-sans",
+                "text-base text-neutral-600 max-w-3xl leading-relaxed font-sans",
                 className
             )}
             {...props}

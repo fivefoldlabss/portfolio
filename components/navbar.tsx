@@ -3,7 +3,6 @@
 import type { MouseEvent } from "react"
 import Link from "next/link"
 import Logo from "@/components/logo"
-import ThemeSwitcher from "@/components/theme-switcher"
 import { buttonVariants } from "@/components/button"
 
 const NAV_LINKS = [
@@ -36,22 +35,21 @@ export default function Navbar() {
         </div>
 
         {/* Middle: Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600 dark:text-neutral-300">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
           {NAV_LINKS.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               onClick={(event) => handleSectionClick(event, href)}
-              className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+              className="hover:text-neutral-900 transition-colors"
             >
               {label}
             </Link>
           ))}
         </nav>
 
-        {/* Right: Theme Switcher & Contact Us Button */}
+        {/* Right: Contact Us Button */}
         <div className="flex items-center justify-end gap-4 w-sm">
-          <ThemeSwitcher />
           <Link
             href="#contact"
             onClick={(event) => handleSectionClick(event, "#contact")}

@@ -11,7 +11,7 @@ This document outlines the architecture, tech stack, components, and configurati
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (`@import "tailwindcss"`, custom variant support)
 - **Animations**: [Motion for React (`motion/react`)](https://motion.dev/)
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Theme Management**: [next-themes](https://github.com/pacocoursey/next-themes) (Supports Light, Dark, and System modes)
+- **Theme**: Light mode only
 - **Class Merging**: `clsx` & `tailwind-merge` (via `cn` utility)
 - **Package Manager**: [Bun](https://bun.sh/)
 
@@ -22,7 +22,7 @@ This document outlines the architecture, tech stack, components, and configurati
 ```text
 ├── app/
 │   ├── globals.css        # Global CSS with Tailwind v4 imports & theme variables
-│   ├── layout.tsx         # Root layout with ThemeProvider & Navbar integration
+│   ├── layout.tsx         # Root layout with Navbar integration
 │   └── page.tsx           # Home page integrating Hero, Process, and Why Us sections
 ├── components/
 │   ├── button.tsx         # Reusable Button component (primary & secondary variants)
@@ -34,7 +34,7 @@ This document outlines the architecture, tech stack, components, and configurati
 │   ├── navbar.tsx         # Sticky navigation bar with anchor links & CTA
 │   ├── process.tsx        # Process section highlighting build & execution workflow
 │   ├── subheading.tsx     # Subheading text component
-│   ├── theme-switcher.tsx # Animated Sun/Moon theme toggle button
+
 │   ├── why-us.tsx         # Why Us section showcasing core values and differentiators
 │   └── illustrations/
 │       ├── reason-plan.tsx      # Reason & Plan visual illustration
@@ -52,13 +52,13 @@ This document outlines the architecture, tech stack, components, and configurati
 
 ### 1. `Logo` & `LogoIcon` ([components/logo.tsx](components/logo.tsx))
 - Renders the brand vector graphic using SVG.
-- Automatically adjusts path fills (`fill-black dark:fill-white`) based on the active color theme.
+- Renders the brand vector graphic using SVG with a fixed light-mode fill.
 
 ### 2. `Navbar` ([components/navbar.tsx](components/navbar.tsx))
 - Sticky header with background blur (`backdrop-blur-md`).
 - **Left**: Brand logo (`Logo`).
 - **Middle**: Navigation anchor links (`Process`, `Why Us`, `Contact`, `About`) with smooth hover state transitions.
-- **Right**: `ThemeSwitcher` and a primary `Button` for "Contact Us".
+- **Right**: A primary `Button` for "Contact Us".
 
 ### 3. `Hero` ([components/hero.tsx](components/hero.tsx))
 - Features scroll-driven scale transforms using `motion/react` (`useScroll`, `useTransform`).
@@ -79,11 +79,7 @@ This document outlines the architecture, tech stack, components, and configurati
 - `Heading` ([components/heading.tsx](components/heading.tsx)): Semantic heading component supporting polymorphic `as` tags.
 - `Subheading` ([components/subheading.tsx](components/subheading.tsx)): Styled subtitle typography component.
 
-### 8. `ThemeSwitcher` ([components/theme-switcher.tsx](components/theme-switcher.tsx))
-- Client component using `next-themes`.
-- Smooth rotation and scaling transition between Sun and Moon icons when toggling themes.
-
-### 9. `Button` ([components/button.tsx](components/button.tsx))
+### 8. `Button` ([components/button.tsx](components/button.tsx))
 - Reusable component supporting `variant="primary"` and `variant="secondary"`.
 - Utilizes `cn()` for merging custom class names and responsive variant styles.
 
@@ -91,8 +87,8 @@ This document outlines the architecture, tech stack, components, and configurati
 
 ## Styling & Theming
 
-- **Tailwind v4 Setup**: Defined in [app/globals.css](app/globals.css) using CSS custom properties (`--background`, `--foreground`) and `@custom-variant dark`.
-- **Hydration Safe**: `ThemeProvider` and client components use `suppressHydrationWarning` and mount checks to avoid SSR mismatches.
+- **Tailwind v4 Setup**: Defined in [app/globals.css](app/globals.css) using CSS custom properties (`--background`, `--foreground`).
+- **Light Mode Only**: The site uses a fixed light color palette.
 - **Animations**: Fluid scroll and interactive animations powered by `motion/react`.
 
 <!-- BEGIN:nextjs-agent-rules -->

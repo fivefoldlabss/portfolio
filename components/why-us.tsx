@@ -3,8 +3,9 @@ import Container from "./container";
 import Heading from "./heading";
 import Subheading from "./subheading";
 import BentoCard from "./bento-card";
-
-const chips = ["Custom Typography", "Responsive Layout", "Tailwind v4", "Design Tokens", "Dark Mode"];
+import BentoButton from "./bento-button";
+import ChipList from "./chip-list";
+import TeamButtons from "./team-buttons";
 
 const tiles = [
     { icon: FileText, label: "Brand Narrative" },
@@ -32,16 +33,7 @@ export default function WhyUs() {
                     {/* Tall dark card */}
                     <BentoCard variant="dark" className="min-h-96 md:min-h-125 lg:min-h-0 lg:col-span-2 lg:row-span-2 p-5">
                         <div className="flex flex-col h-full justify-between gap-6">
-                            <div className="rounded-xl bg-neutral-200 p-3 flex flex-col items-center gap-1.5">
-                                {chips.map((chip, i) => (
-                                    <div
-                                        key={chip}
-                                        className={`w-full max-w-[220px] rounded-md px-3 py-1.5 text-center text-[10px] ${i === 2 ? "bg-neutral-900 text-white" : "bg-white text-neutral-700"}`}
-                                    >
-                                        {chip}
-                                    </div>
-                                ))}
-                            </div>
+                            <ChipList />
                             <div>
                                 <h3 className="font-istok text-2xl leading-tight text-white">
                                     Lightning Fast<br />Performance
@@ -49,9 +41,9 @@ export default function WhyUs() {
                                 <p className="mt-3 text-xs leading-relaxed text-neutral-400">
                                     Optimized with Next.js App Router and Turbopack for instant page transitions and superior core web vitals.
                                 </p>
-                                <button className="mt-4 rounded-full bg-white px-4 py-2 text-[11px] font-medium text-neutral-900">
+                                <BentoButton className="mt-4 rounded-full px-4 py-2 text-[11px] font-medium hover:bg-neutral-700 hover:ring-1 hover:ring-white/30">
                                     Learn more
-                                </button>
+                                </BentoButton>
                             </div>
                         </div>
                     </BentoCard>
@@ -63,7 +55,7 @@ export default function WhyUs() {
                                 {tiles.map(({ icon: Icon, label }) => (
                                     <div
                                         key={label}
-                                        className="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white/70 dark:bg-neutral-900/70 p-2 flex flex-col gap-2 text-[10px]"
+                                        className="rounded-lg border border-neutral-200 bg-white/70 p-2 flex flex-col gap-2 text-[10px]"
                                     >
                                         <Icon className="size-3.5 text-neutral-500" strokeWidth={1.5} />
                                         <span className="leading-tight">{label}</span>
@@ -74,7 +66,7 @@ export default function WhyUs() {
                                 <h3 className="font-istok text-base leading-tight">
                                     Uncompromising Craft &amp; Story
                                 </h3>
-                                <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                                <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-neutral-600">
                                     We translate your core values into immersive, audience-focused digital experiences that leave a lasting impression.
                                 </p>
                             </div>
@@ -96,12 +88,7 @@ export default function WhyUs() {
                                 <p className="text-[11px] leading-relaxed">
                                     No significant deviations from the plan. Every detail is approved before we ship.
                                 </p>
-                                <button className="mt-2 w-full rounded-md border border-neutral-300 bg-white py-1.5 text-[10px]">
-                                    Meet the team
-                                </button>
-                                <button className="mt-1.5 w-full rounded-md bg-neutral-900 py-1.5 text-[10px] text-white">
-                                    Start a project
-                                </button>
+                                <TeamButtons />
                             </div>
                         </div>
                     </BentoCard>
@@ -110,7 +97,7 @@ export default function WhyUs() {
                     <BentoCard className="min-h-72 lg:min-h-0 lg:col-span-3 p-5">
                         <div className="relative flex h-full flex-col justify-end">
                             <div className="pointer-events-none absolute inset-0 flex items-start justify-end p-5 opacity-40">
-                                <div className="w-1/2 space-y-1 text-[10px] leading-relaxed text-neutral-400 dark:text-neutral-600">
+                                <div className="w-1/2 space-y-1 text-[10px] leading-relaxed text-neutral-400">
                                     {Array.from({ length: 6 }).map((_, i) => (
                                         <p key={i}>
                                             Effortless hand-off, precise typography, harmonious palettes, seamless light and dark modes, and a system built to scale.
@@ -122,7 +109,7 @@ export default function WhyUs() {
                                 <h3 className="font-istok text-2xl leading-tight">
                                     Impeccable<br />Design System
                                 </h3>
-                                <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                                <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-neutral-600">
                                     Custom-tailored typography, harmonious color palettes, and seamless light/dark mode support built natively with Tailwind CSS v4.
                                 </p>
                             </div>
@@ -132,17 +119,17 @@ export default function WhyUs() {
                     {/* Bottom right card */}
                     <BentoCard className="min-h-72 lg:min-h-0 lg:col-span-2 p-5">
                         <div className="flex flex-col h-full justify-between gap-3">
-                            <p className="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                            <p className="text-[11px] leading-relaxed text-neutral-600">
                                 Production-grade code architecture, robust type safety with TypeScript, and maintainable modular components designed to grow effortlessly with your business.
                             </p>
-                            <button className="w-full rounded-md bg-neutral-900 py-2 text-[11px] text-white dark:bg-white dark:text-neutral-900">
+                            <BentoButton tone="dark" className="w-full rounded-md border border-neutral-300 py-2 text-[11px]">
                                 Built to endure
-                            </button>
+                            </BentoButton>
                             <div className="space-y-2">
                                 {files.map((file) => (
                                     <div
                                         key={file}
-                                        className="flex items-center justify-between rounded-md border border-neutral-200 dark:border-neutral-700 px-3 py-2 text-[10px]"
+                                        className="flex items-center justify-between rounded-md border border-neutral-200 px-3 py-2 text-[10px]"
                                     >
                                         <span className="flex items-center gap-2">
                                             <FileText className="size-3" strokeWidth={1.5} />

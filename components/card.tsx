@@ -17,7 +17,7 @@ export default function Card({
     description,
     image,
     imageAlt,
-    icon = <Workflow className="size-5" strokeWidth={1.5} />,
+    icon = <Workflow className="size-4" strokeWidth={1.5} />,
     subtitle = "Five Folds · Process",
     className,
     children,
@@ -26,17 +26,15 @@ export default function Card({
     return (
         <div
             className={cn(
-                "rounded-xl flex flex-col overflow-hidden transition-all duration-300",
-                "bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-md hover:border-neutral-300 dark:hover:border-neutral-700",
+                "rounded-2xl bg-neutral-100 border border-neutral-200 p-2 flex flex-col transition-all duration-300 hover:shadow-xl",
                 className
             )}
             {...props}
         >
             {children || (
-                <div className="flex flex-col h-full">
-                    {/* Header: image with window controls + overlaid title */}
+                <div className="flex flex-1 flex-col">
                     {image && (
-                        <div className="relative aspect-16/10 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+                        <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-white">
                             {typeof image === "string" ? (
                                 <Image
                                     src={image}
@@ -48,35 +46,25 @@ export default function Card({
                             ) : (
                                 image
                             )}
-
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-
-                            <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                                <span className="size-2.5 rounded-full bg-red-400" />
-                                <span className="size-2.5 rounded-full bg-white/70" />
-                                <span className="size-2.5 rounded-full bg-white/70" />
-                            </div>
-
-                            <div className="absolute bottom-0 left-0 right-0 p-4 flex items-center gap-3 text-white">
-                                <span className="size-9 shrink-0 rounded-md border border-white/50 grid place-items-center">
-                                    {icon}
-                                </span>
-                                <div className="min-w-0">
-                                    {title && (
-                                        <h3 className="font-istok text-xl leading-tight tracking-tight drop-shadow-sm">
-                                            {title}
-                                        </h3>
-                                    )}
-                                    <p className="text-[10px] text-white/70">{subtitle}</p>
-                                </div>
-                            </div>
                         </div>
                     )}
 
-                    {/* Body: description + divided detail row */}
-                    <div className="flex flex-col flex-1 px-4 py-3">
+                    <div className="flex flex-1 flex-col px-4 pb-4 pt-4">
+                        <div className="flex items-start gap-3">
+                            <span className="mt-0.5 shrink-0 text-neutral-500">
+                                {icon}
+                            </span>
+                            <div className="min-w-0">
+                                {title && (
+                                    <h3 className="font-istok text-lg font-bold leading-tight tracking-tight text-neutral-900">
+                                        {title}
+                                    </h3>
+                                )}
+                            </div>
+                        </div>
+
                         {description && (
-                            <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                            <p className="mt-3 text-xs leading-relaxed text-neutral-600">
                                 {description}
                             </p>
                         )}
