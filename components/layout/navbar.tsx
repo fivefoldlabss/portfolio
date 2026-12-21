@@ -36,7 +36,7 @@ export default function Navbar() {
           <Logo />
         </div>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
+        <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-600">
           {NAV_LINKS.map(({ href, label }) => (
             <Link
               key={href}

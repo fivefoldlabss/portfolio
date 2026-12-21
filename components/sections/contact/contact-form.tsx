@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useId, useState } from "react";
-import { AlertCircle, ArrowUpRight, CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import {
   submitContactForm,
   type ContactFormState,
@@ -285,7 +285,16 @@ export default function ContactForm() {
           </div>
         )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+      <div className="flex flex-col gap-3 pt-1">
+        <Button
+          type="submit"
+          variant="primary"
+          disabled={pending}
+          className="w-full justify-between rounded-lg px-4 py-2.5 text-sm font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span>{pending ? "Sending..." : "Send Message"}</span>
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Button>
         <p className="text-xs text-neutral-500">
           Or email{" "}
           <a
@@ -295,15 +304,6 @@ export default function ContactForm() {
             fivefoldlabs@gmail.com
           </a>
         </p>
-        <Button
-          type="submit"
-          variant="primary"
-          disabled={pending}
-          className="w-full sm:w-auto text-xs sm:text-sm font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <span>{pending ? "Sending..." : "Send Message"}</span>
-          <Send className="w-3.5 h-3.5" aria-hidden="true" />
-        </Button>
       </div>
     </form>
   );

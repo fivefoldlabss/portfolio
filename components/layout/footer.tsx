@@ -13,12 +13,12 @@ export default function Footer() {
   return (
     <footer id="footer" className="py-8">
       <Container>
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-6xl mx-auto @container">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12">
             <div className="md:col-span-6 flex flex-col items-start gap-2">
               <Link href="/" aria-label="Five Folds home">
                 <Image
-                  src="/fotter-logo.png"
+                  src="/logo.png"
                   alt="Five Folds"
                   width={80}
                   height={40}
@@ -96,6 +96,10 @@ export default function Footer() {
                 </a>
               </div>
             </div>
+          </div>
+
+          <div className="text-[25.45cqw] py-2 text-center font-istok font-bold leading-none [text-box:trim-both_cap_alphabetic] bg-linear-to-b from-black to-transparent bg-clip-text text-transparent">
+            FiveFold
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
