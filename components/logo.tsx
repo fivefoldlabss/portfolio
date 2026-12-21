@@ -23,11 +23,11 @@ export function LogoIcon(props: React.SVGAttributes<SVGSVGElement>) {
             >
                 <path
                     d="M607 257 L593 251 L390 251 L369 255 L347 264 L329 276 L311 294 L294 323 L286 353 L285 611 L292 634 L303 645 L321 652 L345 649 L360 639 L370 621 L371 380 L380 360 L391 350 L410 343 L584 343 L595 340 L615 325 L625 303 L622 276 Z"
-                    className="fill-black dark:fill-white"
+                    className="fill-black"
                 />
                 <path
                     d=" M382 502 L547 500 L559 494 L573 479 L578 464 L577 445 L573 435 L561 421 L542 412 L419 412 L400 421 L385 441 L382 453 Z "
-                    className="fill-black dark:fill-white"
+                    className="fill-black"
                 />
             </svg>
         </div>

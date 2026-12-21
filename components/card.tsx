@@ -26,7 +26,7 @@ export default function Card({
     return (
         <div
             className={cn(
-                "rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-2 flex flex-col transition-all duration-300 hover:shadow-xl",
+                "rounded-2xl bg-neutral-100 border border-neutral-200 p-2 flex flex-col transition-all duration-300 hover:shadow-xl",
                 className
             )}
             {...props}
@@ -34,7 +34,7 @@ export default function Card({
             {children || (
                 <div className="flex flex-1 flex-col">
                     {image && (
-                        <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-white dark:bg-neutral-900">
+                        <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-white">
                             {typeof image === "string" ? (
                                 <Image
                                     src={image}
@@ -51,12 +51,12 @@ export default function Card({
 
                     <div className="flex flex-1 flex-col px-4 pb-4 pt-4">
                         <div className="flex items-start gap-3">
-                            <span className="mt-0.5 shrink-0 text-neutral-500 dark:text-neutral-400">
+                            <span className="mt-0.5 shrink-0 text-neutral-500">
                                 {icon}
                             </span>
                             <div className="min-w-0">
                                 {title && (
-                                    <h3 className="font-istok text-lg font-bold leading-tight tracking-tight text-neutral-900 dark:text-neutral-100">
+                                    <h3 className="font-istok text-lg font-bold leading-tight tracking-tight text-neutral-900">
                                         {title}
                                     </h3>
                                 )}
@@ -64,7 +64,7 @@ export default function Card({
                         </div>
 
                         {description && (
-                            <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                            <p className="mt-3 text-xs leading-relaxed text-neutral-600">
                                 {description}
                             </p>
                         )}

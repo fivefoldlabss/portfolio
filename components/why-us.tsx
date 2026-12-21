@@ -55,7 +55,7 @@ export default function WhyUs() {
                                 {tiles.map(({ icon: Icon, label }) => (
                                     <div
                                         key={label}
-                                        className="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white/70 dark:bg-neutral-900/70 p-2 flex flex-col gap-2 text-[10px]"
+                                        className="rounded-lg border border-neutral-200 bg-white/70 p-2 flex flex-col gap-2 text-[10px]"
                                     >
                                         <Icon className="size-3.5 text-neutral-500" strokeWidth={1.5} />
                                         <span className="leading-tight">{label}</span>
@@ -66,7 +66,7 @@ export default function WhyUs() {
                                 <h3 className="font-istok text-base leading-tight">
                                     Uncompromising Craft &amp; Story
                                 </h3>
-                                <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                                <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-neutral-600">
                                     We translate your core values into immersive, audience-focused digital experiences that leave a lasting impression.
                                 </p>
                             </div>
@@ -97,7 +97,7 @@ export default function WhyUs() {
                     <BentoCard className="min-h-72 lg:min-h-0 lg:col-span-3 p-5">
                         <div className="relative flex h-full flex-col justify-end">
                             <div className="pointer-events-none absolute inset-0 flex items-start justify-end p-5 opacity-40">
-                                <div className="w-1/2 space-y-1 text-[10px] leading-relaxed text-neutral-400 dark:text-neutral-600">
+                                <div className="w-1/2 space-y-1 text-[10px] leading-relaxed text-neutral-400">
                                     {Array.from({ length: 6 }).map((_, i) => (
                                         <p key={i}>
                                             Effortless hand-off, precise typography, harmonious palettes, seamless light and dark modes, and a system built to scale.
@@ -109,7 +109,7 @@ export default function WhyUs() {
                                 <h3 className="font-istok text-2xl leading-tight">
                                     Impeccable<br />Design System
                                 </h3>
-                                <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                                <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-neutral-600">
                                     Custom-tailored typography, harmonious color palettes, and seamless light/dark mode support built natively with Tailwind CSS v4.
                                 </p>
                             </div>
@@ -119,7 +119,7 @@ export default function WhyUs() {
                     {/* Bottom right card */}
                     <BentoCard className="min-h-72 lg:min-h-0 lg:col-span-2 p-5">
                         <div className="flex flex-col h-full justify-between gap-3">
-                            <p className="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+                            <p className="text-[11px] leading-relaxed text-neutral-600">
                                 Production-grade code architecture, robust type safety with TypeScript, and maintainable modular components designed to grow effortlessly with your business.
                             </p>
                             <BentoButton tone="dark" className="w-full rounded-md border border-neutral-300 py-2 text-[11px]">
@@ -129,7 +129,7 @@ export default function WhyUs() {
                                 {files.map((file) => (
                                     <div
                                         key={file}
-                                        className="flex items-center justify-between rounded-md border border-neutral-200 dark:border-neutral-700 px-3 py-2 text-[10px]"
+                                        className="flex items-center justify-between rounded-md border border-neutral-200 px-3 py-2 text-[10px]"
                                     >
                                         <span className="flex items-center gap-2">
                                             <FileText className="size-3" strokeWidth={1.5} />

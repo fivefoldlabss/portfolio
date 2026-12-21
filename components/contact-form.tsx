@@ -60,14 +60,14 @@ export default function ContactForm() {
         aria-live="polite"
         className="h-full flex flex-col items-start justify-center gap-4 py-6"
       >
-        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600">
           <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
         </div>
         <div>
-          <h3 className="text-lg sm:text-xl font-bold font-istok tracking-tight text-neutral-900 dark:text-neutral-100 mb-1.5">
+          <h3 className="text-lg sm:text-xl font-bold font-istok tracking-tight text-neutral-900 mb-1.5">
             Message Sent
           </h3>
-          <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 max-w-md">
+          <p className="text-sm leading-relaxed text-neutral-600 max-w-md">
             {state.message}
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function ContactForm() {
               href={state.mailtoUrl}
               className={cn(
                 buttonVariants("secondary"),
-                "px-3 py-2 text-xs sm:text-sm gap-1.5 border border-neutral-200 dark:border-neutral-700"
+                "px-3 py-2 text-xs sm:text-sm gap-1.5 border border-neutral-200"
               )}
             >
               <span>Open in email app</span>
@@ -98,7 +98,7 @@ export default function ContactForm() {
   }
 
   const inputBaseClass =
-    "w-full rounded-xl px-3.5 py-2.5 text-sm bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 border border-neutral-200 dark:border-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 dark:focus:ring-neutral-100/20 focus:border-neutral-400 dark:focus:border-neutral-500 transition-colors";
+    "w-full rounded-xl px-3.5 py-2.5 text-sm bg-white text-neutral-900 placeholder:text-neutral-400 border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 focus:border-neutral-400 transition-colors";
 
   return (
     <form action={formAction} className="flex flex-col gap-4" noValidate>
@@ -116,7 +116,7 @@ export default function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor={nameId}
-            className="text-xs font-medium text-neutral-700 dark:text-neutral-300 ml-0.5"
+            className="text-xs font-medium text-neutral-700 ml-0.5"
           >
             Name
           </label>
@@ -136,13 +136,13 @@ export default function ContactForm() {
             }
             className={cn(
               inputBaseClass,
-              state.fieldErrors?.name && "border-red-500 dark:border-red-400"
+              state.fieldErrors?.name && "border-red-500"
             )}
           />
           {state.fieldErrors?.name && (
             <p
               id={`${nameId}-error`}
-              className="text-xs text-red-600 dark:text-red-400"
+              className="text-xs text-red-600"
             >
               {state.fieldErrors.name}
             </p>
@@ -152,7 +152,7 @@ export default function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor={emailId}
-            className="text-xs font-medium text-neutral-700 dark:text-neutral-300 ml-0.5"
+            className="text-xs font-medium text-neutral-700 ml-0.5"
           >
             Email
           </label>
@@ -172,13 +172,13 @@ export default function ContactForm() {
             }
             className={cn(
               inputBaseClass,
-              state.fieldErrors?.email && "border-red-500 dark:border-red-400"
+              state.fieldErrors?.email && "border-red-500"
             )}
           />
           {state.fieldErrors?.email && (
             <p
               id={`${emailId}-error`}
-              className="text-xs text-red-600 dark:text-red-400"
+              className="text-xs text-red-600"
             >
               {state.fieldErrors.email}
             </p>
@@ -189,10 +189,10 @@ export default function ContactForm() {
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor={subjectId}
-          className="text-xs font-medium text-neutral-700 dark:text-neutral-300 ml-0.5"
+          className="text-xs font-medium text-neutral-700 ml-0.5"
         >
           Subject{" "}
-          <span className="text-neutral-400 dark:text-neutral-500 font-normal">
+          <span className="text-neutral-400 font-normal">
             (Optional)
           </span>
         </label>
@@ -210,13 +210,13 @@ export default function ContactForm() {
           }
           className={cn(
             inputBaseClass,
-            state.fieldErrors?.subject && "border-red-500 dark:border-red-400"
+            state.fieldErrors?.subject && "border-red-500"
           )}
         />
         {state.fieldErrors?.subject && (
           <p
             id={`${subjectId}-error`}
-            className="text-xs text-red-600 dark:text-red-400"
+            className="text-xs text-red-600"
           >
             {state.fieldErrors.subject}
           </p>
@@ -226,7 +226,7 @@ export default function ContactForm() {
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor={messageId}
-          className="text-xs font-medium text-neutral-700 dark:text-neutral-300 ml-0.5"
+          className="text-xs font-medium text-neutral-700 ml-0.5"
         >
           Message
         </label>
@@ -247,13 +247,13 @@ export default function ContactForm() {
           className={cn(
             inputBaseClass,
             "resize-y min-h-32",
-            state.fieldErrors?.message && "border-red-500 dark:border-red-400"
+            state.fieldErrors?.message && "border-red-500"
           )}
         />
         {state.fieldErrors?.message && (
           <p
             id={`${messageId}-error`}
-            className="text-xs text-red-600 dark:text-red-400"
+            className="text-xs text-red-600"
           >
             {state.fieldErrors.message}
           </p>
@@ -265,15 +265,15 @@ export default function ContactForm() {
           <div
             role="alert"
             aria-live="polite"
-            className="rounded-xl p-3.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex flex-col gap-2.5"
+            className="rounded-xl p-3.5 bg-white border border-neutral-200 flex flex-col gap-2.5"
           >
-            <div className="flex items-start gap-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
+            <div className="flex items-start gap-2 text-xs sm:text-sm text-neutral-700">
               <AlertCircle
                 className={cn(
                   "w-4 h-4 shrink-0 mt-0.5",
                   state.status === "error"
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-neutral-600 dark:text-neutral-400"
+                    ? "text-red-600"
+                    : "text-neutral-600"
                 )}
                 aria-hidden="true"
               />
@@ -297,11 +297,11 @@ export default function ContactForm() {
         )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <p className="text-xs text-neutral-500 dark:text-neutral-400">
+        <p className="text-xs text-neutral-500">
           Or email{" "}
           <a
             href="mailto:fivefoldlabs@gmail.com"
-            className="underline underline-offset-2 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+            className="underline underline-offset-2 hover:text-neutral-900 transition-colors"
           >
             fivefoldlabs@gmail.com
           </a>
