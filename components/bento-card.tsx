@@ -20,7 +20,7 @@ export default function BentoCard({
     return (
         <div
             className={cn(
-                "rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden border shadow-xl",
+                "rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden border hover:shadow-xl",
                 dark
                     ? "bg-neutral-900 text-neutral-100 border-neutral-800 hover:border-neutral-700"
                     : "bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700",

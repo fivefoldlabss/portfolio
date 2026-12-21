@@ -26,7 +26,7 @@ export default function Process() {
                     <Card
                         title="How It Works"
                         description="One clear path from first idea to verified outcome — intelligent automation moving fast, with people in control where it matters."
-                        icon={<Workflow className="size-5" strokeWidth={1.5} />}
+                        icon={<Workflow className="size-4" strokeWidth={1.5} />}
                         subtitle="Five Folds · Overview"
                         image={<IntroIllustration />}
                     />
@@ -35,7 +35,7 @@ export default function Process() {
                     <Card
                         title="Reason & Plan"
                         description="Agents analyze context, parse user intent, and formulate multi-step execution plans tailored to your business rules."
-                        icon={<ClipboardList className="size-5" strokeWidth={1.5} />}
+                        icon={<ClipboardList className="size-4" strokeWidth={1.5} />}
                         image={<ReasonPlanIllustration />}
                     />
 
@@ -43,7 +43,7 @@ export default function Process() {
                     <Card
                         title="Take Action"
                         description="Autonomous execution across SaaS tools, databases, and APIs with robust error handling and self-correction."
-                        icon={<Rocket className="size-5" strokeWidth={1.5} />}
+                        icon={<Rocket className="size-4" strokeWidth={1.5} />}
                         image={<TakeActionIllustration />}
                     />
 
@@ -51,7 +51,7 @@ export default function Process() {
                     <Card
                         title="Verify & Approve"
                         description="High-stakes actions trigger secure human approvals via Slack, email, or dashboard before final completion."
-                        icon={<ShieldCheck className="size-5" strokeWidth={1.5} />}
+                        icon={<ShieldCheck className="size-4" strokeWidth={1.5} />}
                         image={<VerifyApproveIllustration />}
                     />
                 </div>
