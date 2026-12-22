@@ -26,16 +26,16 @@ const TEAM: TeamMember[] = [
   {
     name: "Shaikh Mohammed Junaid Nawaz",
     image: "/team/jjnawaz.png",
-    role: "Backend Developer",
+    role: "Full Stack Engineer",
     quote:
       "I build the quiet machinery behind the site: fast data flows, dependable integrations, and structure that still makes sense a year from now.",
-    focus: ["TypeScript", "APIs", "Data"],
+    focus: ["Mern Stack", "Next.js", "PostgreSQL","Typescript"],
     variant: "dark",
   },
   {
     name: "Rajat Chhabra",
     image: "/team/rajat.png",
-    role: "Web Developer",
+    role: "Product Engineer",
     quote:
       "I turn designs into fast, accessible pages: pixel-faithful interfaces, clean component structure, and the performance work that keeps everything feeling instant on any device.",
     focus: ["Next.js", "Frontend", "Performance"],
