@@ -36,7 +36,8 @@ const TEAM: TeamMember[] = [
     name: "Rajat Chhabra",
     image: "/team/rajat.png",
     role: "Web Developer",
-    quote: "I turn designs into fast, accessible pages.",
+    quote:
+      "I turn designs into fast, accessible pages: pixel-faithful interfaces, clean component structure, and the performance work that keeps everything feeling instant on any device.",
     focus: ["Next.js", "Frontend", "Performance"],
     art: "galaxy",
   },

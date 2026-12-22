@@ -67,36 +67,26 @@ export default function TeamCard({ member, className }: TeamCardProps) {
 
   if (art === "galaxy") {
     return (
-      <article className={cn(cardClass, "sm:flex-row sm:items-center sm:gap-6")}>
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Avatar image={image} dark={dark} />
-              <div>
-                <h3
-                  className={cn(
-                    "font-istok text-base font-bold leading-tight tracking-tight",
-                    dark ? "text-white" : "text-neutral-900"
-                  )}
-                >
-                  {name}
-                </h3>
-                <p className="mt-1 text-[11px] text-neutral-500">{role}</p>
-              </div>
+      <article className={cn(cardClass, "sm:flex-row sm:items-stretch sm:gap-6")}>
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <Avatar image={image} dark={dark} />
+            <div>
+              <h3
+                className={cn(
+                  "font-istok text-base font-bold leading-tight tracking-tight",
+                  dark ? "text-white" : "text-neutral-900"
+                )}
+              >
+                {name}
+              </h3>
+              <p className="mt-1 text-[11px] text-neutral-500">{role}</p>
             </div>
-            <Quote
-              aria-hidden="true"
-              strokeWidth={1.5}
-              className={cn(
-                "size-5 shrink-0",
-                dark ? "text-neutral-700" : "text-neutral-300"
-              )}
-            />
           </div>
           {quote && (
             <p
               className={cn(
-                "truncate text-xs leading-relaxed",
+                "max-w-[90%] text-xs leading-relaxed",
                 dark ? "text-neutral-400" : "text-neutral-600"
               )}
             >
@@ -105,9 +95,17 @@ export default function TeamCard({ member, className }: TeamCardProps) {
           )}
           <Tags focus={focus} dark={dark} />
         </div>
-        <div className="w-full shrink-0 overflow-hidden sm:w-[42%]">
+        <div className="flex w-full shrink-0 items-center overflow-hidden sm:w-[42%]">
           <AsciiGalaxy />
         </div>
+        <Quote
+          aria-hidden="true"
+          strokeWidth={1.5}
+          className={cn(
+            "order-first ml-auto size-5 shrink-0 sm:order-none sm:ml-0 sm:self-start",
+            dark ? "text-neutral-700" : "text-neutral-300"
+          )}
+        />
       </article>
     );
   }
