@@ -14,8 +14,8 @@ export default function Footer() {
     <footer id="footer" className="py-8">
       <Container>
         <div className="max-w-6xl mx-auto @container">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12">
-            <div className="md:col-span-6 flex flex-col items-start gap-2">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 rounded-2xl">
+            <div className="md:col-span-6 flex flex-col items-start gap-2 p-7">
               <Link href="/" aria-label="Five Folds home">
                 <Image
                   src="/logo.png"
@@ -32,7 +32,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="md:col-span-3 flex flex-col items-start gap-3">
+            <div className="md:col-span-3 flex flex-col items-start gap-3 p-7">
               <h3 className="text-sm font-bold font-istok tracking-wider text-neutral-900">
                 Navigation
               </h3>
@@ -50,7 +50,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="md:col-span-3 flex flex-col items-start gap-3">
+            <div className="md:col-span-3 flex flex-col items-start gap-3 p-7">
               <h3 className="text-sm font-bold font-istok tracking-wider text-neutral-900">
                 Connect
               </h3>
