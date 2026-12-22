@@ -6,6 +6,7 @@ import Container from "@/components/ui/container";
 const NAV_LINKS = [
   { href: "#process", label: "Process" },
   { href: "#why-us", label: "Why Us" },
+  { href: "#team", label: "Team" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
