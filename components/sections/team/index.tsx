@@ -13,7 +13,7 @@ const TEAM: TeamMember[] = [
       "I set the visual direction and sweat the details: type, spacing, motion, and the system that keeps it all coherent as the product grows.",
     focus: ["Design Systems", "UI", "Motion"],
     variant: "dark",
-    art: true,
+    art: "flower",
   },
   {
     name: "Saumya Rai",
@@ -36,9 +36,9 @@ const TEAM: TeamMember[] = [
     name: "Rajat Chhabra",
     image: "/team/rajat.png",
     role: "Web Developer",
-    quote:
-      "I turn designs into fast, accessible pages, and treat anything slow or broken as my problem to fix.",
+    quote: "I turn designs into fast, accessible pages.",
     focus: ["Next.js", "Frontend", "Performance"],
+    art: "galaxy",
   },
 ];
 
