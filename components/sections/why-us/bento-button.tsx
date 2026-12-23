@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { SURFACE_SHADOW, SURFACE_SHADOW_DARK } from "@/lib/shadows";
 
 type BentoButtonTone = "light" | "dark";
 
@@ -19,11 +20,11 @@ export default function BentoButton({
     <button
       type={type}
       className={cn(
-        "cursor-pointer transition-colors duration-200",
+        "cursor-pointer transition-all duration-200 active:translate-y-px",
         tone === "light" &&
-          "bg-white text-neutral-900 hover:bg-neutral-900 hover:text-white",
+          cn("bg-white text-neutral-900 hover:bg-neutral-900 hover:text-white", SURFACE_SHADOW),
         tone === "dark" &&
-          "bg-neutral-900 text-white hover:bg-white hover:text-neutral-900",
+          cn("bg-neutral-900 text-white hover:bg-white hover:text-neutral-900", SURFACE_SHADOW_DARK),
         className
       )}
       {...props}
