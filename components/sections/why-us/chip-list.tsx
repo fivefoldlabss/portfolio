@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { SURFACE_SHADOW, SURFACE_SHADOW_DARK } from "@/lib/shadows";
 
 const CHIPS = [
   "Custom Typography",
@@ -19,7 +20,10 @@ export default function ChipList() {
 
   return (
     <div
-      className="rounded-xl bg-neutral-200 p-3 flex flex-col items-center gap-1.5"
+      className={cn(
+        "rounded-xl bg-neutral-200 p-3 flex flex-col items-center gap-1.5",
+        SURFACE_SHADOW
+      )}
       onMouseLeave={() => setHovered(null)}
     >
       {CHIPS.map((chip, index) => (
@@ -27,10 +31,10 @@ export default function ChipList() {
           key={chip}
           onMouseEnter={() => setHovered(index)}
           className={cn(
-            "w-full max-w-[220px] cursor-pointer rounded-md px-3 py-1.5 text-center text-[10px] transition-colors duration-200",
+            "w-full max-w-[220px] cursor-pointer rounded-md px-3 py-1.5 text-center text-[10px] transition-all duration-200",
             active === index
-              ? "bg-neutral-900 text-white"
-              : "bg-white text-neutral-700"
+              ? cn("bg-neutral-900 text-white", SURFACE_SHADOW_DARK)
+              : cn("bg-white text-neutral-700", SURFACE_SHADOW)
           )}
         >
           {chip}

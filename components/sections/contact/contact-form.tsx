@@ -6,6 +6,10 @@ import { AlertCircle, ArrowRight, CheckCircle2, X } from "lucide-react";
 import Button from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
+  CARD_SHADOW,
+  SURFACE_SHADOW,
+} from "@/lib/shadows";
+import {
   contactFormSchema,
   getContactFormErrors,
   type ContactFormErrors,
@@ -170,8 +174,10 @@ export default function ContactForm() {
     [ContactFormField, string]
   >;
 
-  const inputBaseClass =
-    "w-full rounded-xl px-3.5 py-2.5 text-sm bg-white text-neutral-900 placeholder:text-neutral-400 border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 focus:border-neutral-400 transition-colors";
+  const inputBaseClass = cn(
+    "w-full rounded-xl px-3.5 py-2.5 text-sm bg-white text-neutral-900 placeholder:text-neutral-400 border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 focus:border-neutral-400 transition-all",
+    SURFACE_SHADOW
+  );
 
   return (
     <>
@@ -357,7 +363,8 @@ export default function ContactForm() {
           role={toast.type === "error" ? "alert" : "status"}
           aria-live="polite"
           className={cn(
-            "fixed bottom-5 right-5 z-50 flex w-[calc(100vw-2.5rem)] max-w-sm items-start gap-3 rounded-xl border bg-white p-4 shadow-lg",
+            "fixed bottom-5 right-5 z-50 flex w-[calc(100vw-2.5rem)] max-w-sm items-start gap-3 rounded-xl border bg-white p-4",
+            CARD_SHADOW,
             toast.type === "success"
               ? "border-emerald-200"
               : "border-red-200"
@@ -386,7 +393,10 @@ export default function ContactForm() {
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss notification"
-            className="rounded-md p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 transition-colors"
+            className={cn(
+              "rounded-md p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 transition-colors",
+              SURFACE_SHADOW
+            )}
           >
             <X className="size-4" aria-hidden="true" />
           </button>

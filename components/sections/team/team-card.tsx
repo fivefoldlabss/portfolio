@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  CARD_SHADOW,
+  CARD_SHADOW_DARK,
+  SURFACE_SHADOW,
+  SURFACE_SHADOW_DARK,
+} from "@/lib/shadows";
 import AsciiFlower from "./ascii-flower";
 import AsciiGalaxy from "./ascii-galaxy";
 
@@ -40,10 +46,10 @@ function Tags({ focus, dark }: { focus: string[]; dark: boolean }) {
         <li
           key={item}
           className={cn(
-            "rounded-full px-2 py-0.5 text-[10px] ring-1",
+            "rounded-full px-2 py-0.5 text-[10px]",
             dark
-              ? "bg-neutral-800 text-neutral-300 ring-neutral-700"
-              : "bg-white text-neutral-600 ring-neutral-200"
+              ? cn("bg-neutral-800 text-neutral-300", SURFACE_SHADOW_DARK)
+              : cn("bg-white text-neutral-600", SURFACE_SHADOW)
           )}
         >
           {item}
@@ -58,10 +64,10 @@ export default function TeamCard({ member, className }: TeamCardProps) {
   const dark = variant === "dark";
 
   const cardClass = cn(
-    "rounded-2xl border p-5 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl",
+    "rounded-2xl border p-5 flex flex-col gap-4 transition-all duration-300",
     dark
-      ? "border-neutral-800 bg-neutral-900 text-neutral-100 hover:border-neutral-700"
-      : "border-neutral-200 bg-neutral-100 text-neutral-900 hover:border-neutral-300",
+      ? cn("border-neutral-800 bg-neutral-900 text-neutral-100 hover:border-neutral-700", CARD_SHADOW_DARK)
+      : cn("border-neutral-200 bg-neutral-100 text-neutral-900 hover:border-neutral-300", CARD_SHADOW),
     className
   );
 

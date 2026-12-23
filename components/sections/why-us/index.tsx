@@ -1,4 +1,6 @@
 import { Download, FileText, Layers, Palette, Search } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { SURFACE_SHADOW } from "@/lib/shadows";
 import Container from "@/components/ui/container";
 import Heading from "@/components/ui/heading";
 import Subheading from "@/components/ui/subheading";
@@ -64,7 +66,10 @@ export default function WhyUs() {
                 {TILES.map(({ icon: Icon, label }) => (
                   <div
                     key={label}
-                    className="rounded-lg border border-neutral-200 bg-white/70 p-2 flex flex-col gap-2 text-[10px]"
+                    className={cn(
+                      "rounded-lg border border-neutral-200 bg-white/70 p-2 flex flex-col gap-2 text-[10px]",
+                      SURFACE_SHADOW
+                    )}
                   >
                     <Icon
                       className="size-3.5 text-neutral-500"
@@ -102,7 +107,12 @@ export default function WhyUs() {
                   creators and engineers dedicated to your success.
                 </p>
               </div>
-              <div className="w-full max-w-[250px] rounded-xl bg-neutral-200 p-3 text-neutral-900">
+              <div
+                className={cn(
+                  "w-full max-w-[250px] rounded-xl bg-neutral-200 p-3 text-neutral-900",
+                  SURFACE_SHADOW
+                )}
+              >
                 <p className="text-[11px] leading-relaxed">
                   No significant deviations from the plan. Every detail is
                   approved before we ship.
@@ -157,7 +167,10 @@ export default function WhyUs() {
                 {FILES.map((file) => (
                   <div
                     key={file}
-                    className="flex items-center justify-between rounded-md border border-neutral-200 px-3 py-2 text-[10px]"
+                    className={cn(
+                      "flex items-center justify-between rounded-md border border-neutral-200 px-3 py-2 text-[10px]",
+                      SURFACE_SHADOW
+                    )}
                   >
                     <span className="flex items-center gap-2">
                       <FileText className="size-3" strokeWidth={1.5} />
