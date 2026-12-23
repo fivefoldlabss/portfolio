@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
+import { CARD_SHADOW } from "@/lib/shadows";
 import { buttonVariants } from "@/components/ui/button";
 import Container from "@/components/ui/container";
 import Heading from "@/components/ui/heading";
@@ -62,7 +63,10 @@ export default function Hero() {
 
         <motion.div
           style={{ scale, transformOrigin: "top center" }}
-          className="mt-12 sm:mt-16 md:mt-20 rounded-2xl overflow-hidden border-2 border-neutral-300 shadow-xl bg-neutral-100 aspect-video relative cursor-pointer"
+          className={cn(
+            "mt-12 sm:mt-16 md:mt-20 rounded-2xl overflow-hidden border-2 border-neutral-300 bg-neutral-100 aspect-video relative cursor-pointer",
+            CARD_SHADOW
+          )}
         >
           <Image
             src="/hero-image.png"

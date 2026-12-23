@@ -1,5 +1,7 @@
 import type { SVGProps } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { CARD_SHADOW, SURFACE_SHADOW_DARK } from "@/lib/shadows";
 import Container from "@/components/ui/container";
 import Heading from "@/components/ui/heading";
 import Subheading from "@/components/ui/subheading";
@@ -66,7 +68,10 @@ export default function Contact() {
                     aria-label={ariaLabel}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    className="group flex min-h-36 flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-100 p-5 transition-all duration-300 hover:border-neutral-300 hover:shadow-xl"
+                    className={cn(
+                      "group flex min-h-36 flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-100 p-5 transition-all duration-300 hover:border-neutral-300",
+                      CARD_SHADOW
+                    )}
                   >
                     <Icon
                       className="size-5 text-neutral-700"
@@ -83,7 +88,10 @@ export default function Contact() {
                         </p>
                       </div>
                       <span
-                        className="flex size-8 shrink-0 items-center justify-center rounded-md bg-neutral-900 text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        className={cn(
+                          "flex size-8 shrink-0 items-center justify-center rounded-md bg-neutral-900 text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+                          SURFACE_SHADOW_DARK
+                        )}
                         aria-hidden="true"
                       >
                         <ArrowUpRight className="size-4" strokeWidth={1.75} />
@@ -95,7 +103,12 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-neutral-200 bg-neutral-100 p-5 sm:p-6">
+          <div
+            className={cn(
+              "rounded-2xl border border-neutral-200 bg-neutral-100 p-5 sm:p-6",
+              CARD_SHADOW
+            )}
+          >
             <h3 className="font-istok text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
               Send a Message
             </h3>
