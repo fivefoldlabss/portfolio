@@ -1,6 +1,7 @@
 import Hero from "@/components/sections/hero";
 import Process from "@/components/sections/process";
 import WhyUs from "@/components/sections/why-us";
+import Features from "@/components/sections/features";
 import Team from "@/components/sections/team";
 import Contact from "@/components/sections/contact";
 import Footer from "@/components/layout/footer";
@@ -13,6 +14,7 @@ export default function Home() {
         <Process />
         <WhyUs />
         <Team />
+        <Features />
         <Contact />
       </main>
       <Footer />

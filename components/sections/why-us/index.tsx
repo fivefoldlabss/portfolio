@@ -1,8 +1,10 @@
 import { Download, FileText, Layers, Palette, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SURFACE_SHADOW } from "@/lib/shadows";
+import { MOTION } from "@/lib/motion";
 import Container from "@/components/ui/container";
 import Heading from "@/components/ui/heading";
+import Reveal from "@/components/ui/reveal";
 import Subheading from "@/components/ui/subheading";
 import BentoCard from "./bento-card";
 import BentoButton from "./bento-button";
@@ -27,16 +29,23 @@ export default function WhyUs() {
     <section id="why-us" className="py-12 sm:py-16">
       <Container>
         <div className="max-w-4xl mx-auto text-left sm:text-center flex flex-col items-start sm:items-center mb-16">
-          <Heading as="h2" className="font-bold leading-tight tracking-tight">
-            Built Differently. Crafted Carefully.
-          </Heading>
-          <Subheading className="text-left sm:text-center max-w-3xl">
-            An uncompromising approach to digital craftsmanship, speed, and
-            meaningful brand storytelling.
-          </Subheading>
+          <Reveal>
+            <Heading as="h2" className="font-bold leading-tight tracking-tight">
+              Built Differently. Crafted Carefully.
+            </Heading>
+          </Reveal>
+          <Reveal delay={MOTION.stagger}>
+            <Subheading className="text-left sm:text-center max-w-3xl">
+              An uncompromising approach to digital craftsmanship, speed, and
+              meaningful brand storytelling.
+            </Subheading>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 lg:grid-rows-[repeat(2,minmax(260px,auto))] gap-3 max-w-6xl mx-auto">
+        <Reveal
+          delay={MOTION.stagger * 2}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 lg:grid-rows-[repeat(2,minmax(260px,auto))] gap-3 max-w-6xl mx-auto"
+        >
           <BentoCard
             variant="dark"
             className="min-h-96 md:min-h-125 lg:min-h-0 lg:col-span-2 lg:row-span-2 p-5"
@@ -182,7 +191,7 @@ export default function WhyUs() {
               </div>
             </div>
           </BentoCard>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

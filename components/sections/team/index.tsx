@@ -1,6 +1,8 @@
 import Container from "@/components/ui/container";
 import Heading from "@/components/ui/heading";
+import Reveal from "@/components/ui/reveal";
 import Subheading from "@/components/ui/subheading";
+import { MOTION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import TeamCard, { type TeamMember } from "./team-card";
 
@@ -48,20 +50,27 @@ export default function Team() {
     <section id="team" className="py-12 sm:py-16 scroll-mt-16">
       <Container>
         <div className="mx-auto mb-12 flex max-w-4xl flex-col items-start text-left sm:items-center sm:text-center">
-          <Heading
-            as="h2"
-            className="mt-3 font-bold leading-tight tracking-tight"
-          >
-            The people behind the work
-          </Heading>
-          <Subheading className="mt-4 max-w-2xl text-left sm:text-center">
-            Four developers, one studio, and no layers between us. The people
-            you meet are the same people who design, build, and ship your
-            project.
-          </Subheading>
+          <Reveal>
+            <Heading
+              as="h2"
+              className="mt-3 font-bold leading-tight tracking-tight"
+            >
+              The people behind the work
+            </Heading>
+          </Reveal>
+          <Reveal delay={MOTION.stagger}>
+            <Subheading className="mt-4 max-w-2xl text-left sm:text-center">
+              Four developers, one studio, and no layers between us. The people
+              you meet are the same people who design, build, and ship your
+              project.
+            </Subheading>
+          </Reveal>
         </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal
+          delay={MOTION.stagger * 2}
+          className="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {TEAM.map((member, index) => (
             <TeamCard
               key={member.name}
@@ -72,7 +81,7 @@ export default function Team() {
               )}
             />
           ))}
-        </div>
+        </Reveal>
       </Container>
     </section>
   );
