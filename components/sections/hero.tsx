@@ -30,12 +30,7 @@ export default function Hero() {
       </div>
 
       <Container className="relative z-10 pt-32 sm:pt-36 md:pt-40">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-4xl mx-auto text-left sm:text-center flex flex-col items-start sm:items-center"
-        >
+        <div className="max-w-4xl mx-auto text-left sm:text-center flex flex-col items-start sm:items-center">
           <Heading as="h1" className="font-bold leading-tight tracking-tight">
             Every brand has a story worth telling. <br /> We build where
             it&apos;s heard.
@@ -64,12 +59,9 @@ export default function Hero() {
               Our process
             </Link>
           </div>
-        </motion.div>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           style={{ scale, transformOrigin: "top center" }}
           className={cn(
             "mt-12 sm:mt-16 md:mt-20 rounded-2xl overflow-hidden border-2 border-neutral-300 bg-neutral-100 aspect-video relative cursor-pointer",
