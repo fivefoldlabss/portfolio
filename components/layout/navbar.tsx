@@ -2,16 +2,8 @@
 
 import type { MouseEvent } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
 import Logo from "@/components/ui/logo";
 import { buttonVariants } from "@/components/ui/button";
-
-const fadeIn = (delay: number) =>
-  ({
-    initial: { opacity: 0 },
-    animate: { opacity: 1 },
-    transition: { duration: 0.5, ease: "easeOut", delay },
-  }) as const;
 
 const NAV_LINKS = [
   { href: "#process", label: "Process" },
@@ -40,20 +32,12 @@ function handleSectionClick(
 export default function Navbar() {
   return (
     <header className="absolute top-0 left-0 right-0 z-50 w-full">
-      <motion.div
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
-      >
-        <motion.div
-          {...fadeIn(0)}
-          className="flex items-center w-sm"
-        >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="flex items-center w-sm">
           <Logo />
-        </motion.div>
+        </div>
 
-        <motion.nav
-          {...fadeIn(0.1)}
-          className="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-600"
-        >
+        <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-600">
           {NAV_LINKS.map(({ href, label }) => (
             <Link
               key={href}
@@ -64,12 +48,9 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-        </motion.nav>
+        </nav>
 
-        <motion.div
-          {...fadeIn(0.2)}
-          className="flex items-center justify-end gap-4 w-sm"
-        >
+        <div className="flex items-center justify-end gap-4 w-sm">
           <Link
             href="#contact"
             onClick={(event) => handleSectionClick(event, "#contact")}
@@ -77,8 +58,8 @@ export default function Navbar() {
           >
             Contact Us
           </Link>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </header>
   );
 }
