@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import Container from "@/components/ui/container";
 
 const NAV_LINKS = [
+  { href: "#projects", label: "Projects" },
   { href: "#process", label: "Process" },
   { href: "#why-us", label: "Why Us" },
   { href: "#team", label: "Team" },

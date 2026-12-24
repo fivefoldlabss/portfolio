@@ -8,6 +8,7 @@ import Reveal from "@/components/ui/reveal";
 import { MOTION } from "@/lib/motion";
 
 const NAV_LINKS = [
+  { href: "#projects", label: "Projects" },
   { href: "#process", label: "Process" },
   { href: "#why-us", label: "Why Us" },
   { href: "#team", label: "Team" },
