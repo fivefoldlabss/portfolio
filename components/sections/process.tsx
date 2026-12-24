@@ -7,27 +7,27 @@ import Subheading from "@/components/ui/subheading";
 const STEPS = [
   {
     number: "01.",
-    title: "Understand Your Goals",
+    title: "Understanding Your Business & Goals",
     description:
-      "Start by learning about your brand, audience, and project goals to make sure the website truly fits your vision.",
+      "We start by understanding your business, target audience, brand identity, and objectives to create a digital solution aligned with your goals.",
   },
   {
     number: "02.",
-    title: "Plan & Design",
+    title: "Strategy & UI/UX Design",
     description:
-      "Create clean, functional designs that focus on clarity and user experience, ensuring your message comes across effortlessly.",
+      "We combine thoughtful digital strategy with intuitive UI/UX design to create visually engaging, user-friendly website experiences tailored to your audience.",
   },
   {
     number: "03.",
-    title: "Build with No-Code",
+    title: "Website Design & Development",
     description:
-      "Using no-code tools, I bring the design to life quickly, making the site easy to manage and update.",
+      "Our team transforms approved designs into high-performing websites using modern web technologies, responsive layouts, and smooth interactions.",
   },
   {
     number: "04.",
-    title: "Launch & Support",
+    title: "Launch, Optimization & Support",
     description:
-      "Once live, I ensure everything works perfectly and provide guidance so you can confidently manage your website.",
+      "We thoroughly test your website for performance, responsiveness, functionality, and search engine readiness before launch, with ongoing support to help your digital presence grow.",
   },
 ] as const;
 
@@ -42,8 +42,9 @@ export default function Process() {
                 as="h1"
                 className="max-w-md text-4xl sm:text-4xl lg:text-4xl font-bold leading-tight tracking-tight"
               >
-                From concept to <span className="text-neutral-400">launch,</span>{" "}
-                step by step
+                From concept to{" "}
+                <span className="text-neutral-400">launch,</span> every step
+                matters
               </Heading>
             </Reveal>
             <Reveal delay={MOTION.stagger}>

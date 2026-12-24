@@ -81,7 +81,7 @@ export default function Footer() {
                   <ArrowUpRight className="w-3 h-3 opacity-60" />
                 </a>
                 <a
-                  href="https://linkedin.com/company/fivefolds"
+                  href="https://www.linkedin.com/company/fivefoldlabs/home"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 hover:text-neutral-900 transition-colors group"
