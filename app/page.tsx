@@ -3,6 +3,7 @@ import Process from "@/components/sections/process";
 import WhyUs from "@/components/sections/why-us";
 import Features from "@/components/sections/features";
 import Team from "@/components/sections/team";
+import Benefits from "@/components/sections/benefits";
 import Contact from "@/components/sections/contact";
 import Footer from "@/components/layout/footer";
 
@@ -13,6 +14,7 @@ export default function Home() {
         <Hero />
         <Process />
         <WhyUs />
+        <Benefits />
         <Team />
         <Features />
         <Contact />
