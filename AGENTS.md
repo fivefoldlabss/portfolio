@@ -8,54 +8,52 @@
 - **Animations**: [Motion](https://motion.dev/) (`motion/react`)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Utilities**: `clsx` + `tailwind-merge` via `cn()` in `lib/utils.ts`
-- **Package Manager**: [Bun](https://bun.sh/)
+- **Package Manager**: [Bun](https://bun.sh/) (`bun.lock` is the only lockfile; use Bun for installs and scripts)
 
 ## Project Structure
 
 ```text
 app/
-  actions/
-    contact.ts          # Server action for contact form validation/submission
-  globals.css           # Tailwind v4 import and theme tokens
-  layout.tsx            # Root layout (fonts, metadata, navbar)
-  page.tsx              # Home page composition
+  actions/contact.ts     # Server action (Resend/mailto); not called by the live form
+  layout.tsx             # Fonts (Manrope, Istok Web), metadata, navbar
+  page.tsx               # Home page: Hero, Process, WhyUs, Features, Team, Contact
+  globals.css            # Tailwind v4 import + theme tokens
 
 components/
-  layout/
-    navbar.tsx          # Sticky top navigation
-    footer.tsx          # Site footer
+  layout/                # navbar.tsx, footer.tsx
   sections/
-    hero.tsx            # Hero section with scroll animation
-    process.tsx         # Process/workflow section
-    contact/
-      index.tsx         # Contact section wrapper
-      contact-form.tsx  # Client contact form with server action state
-    why-us/
-      index.tsx         # "Why Us" bento section
-      bento-card.tsx    # Bento card container
-      bento-button.tsx  # Small button used in bento cards
-      chip-list.tsx     # Interactive chip list
-      team-buttons.tsx  # Interactive team CTA buttons
-  ui/
-    button.tsx          # Shared button styles/component
-    container.tsx       # Max-width page container
-    heading.tsx         # Heading primitive
-    subheading.tsx      # Subheading primitive
-    logo.tsx            # Brand logo SVG
+    hero.tsx             # Server component; renders client hero-image.tsx
+    process.tsx
+    why-us/              # Bento grid + interactive chip/team buttons
+    features/            # Features accordion (client) + section shell
+    team/                # Team grid, card, ASCII art
+    contact/             # Contact section + EmailJS form (client)
+  ui/                    # Container, Heading, Subheading, Button, Reveal, Logo
 
 lib/
-  utils.ts              # cn() class merge helper
+  utils.ts               # cn() class merge helper
+  shadows.ts             # Shared elevation tokens
+  motion.ts              # Shared reveal timing
+  zodUtils.ts            # Contact form schema
 
-public/                 # Static images/assets
+public/                  # Static images/assets
 ```
+
+## Commands
+
+- `bun dev` / `bun run build` / `bun run start`
+- `bun run lint` (ESLint: Next core-web-vitals + TypeScript)
+- `bunx tsc --noEmit` (there is no `typecheck` script)
+- No test suite, formatter, or CI is configured. Verify with lint + typecheck; run a build for routing/config changes.
 
 ## Notes
 
-- The home page is composed from section components in `app/page.tsx`.
-- Shared visual primitives live in `components/ui`.
-- Section-specific components are colocated under `components/sections`.
-- The contact form posts to the `submitContactForm` server action in `app/actions/contact.ts`.
-- If `RESEND_API_KEY` is not configured, the contact action falls back to a mailto flow (and logs submissions in development).
+- The home page is one composition in `app/page.tsx`: Hero → Process → WhyUs → Features → Team → Contact → Footer. Section ids are `#process`, `#why-us`, `#features`, `#team`, and `#contact`.
+- Shared visual primitives live in `components/ui`; section-specific pieces are colocated under `components/sections/<section>`.
+- Styling is Tailwind v4 with tokens in `app/globals.css` (no `tailwind.config`). Reuse `cn()`, `lib/shadows.ts`, and `lib/motion.ts` instead of adding one-off values.
+- Client/server split matters: `hero.tsx` is a server component that renders client `hero-image.tsx`; `features/feature-accordion.tsx`, `why-us/chip-list.tsx`, `why-us/team-buttons.tsx`, `contact/contact-form.tsx`, `team/ascii-canvas.tsx`, `ui/reveal.tsx`, and `navbar.tsx` are client components.
+- The live contact form sends through EmailJS in the browser (`NEXT_PUBLIC_EMAILJS_*`). `app/actions/contact.ts` is a separate, currently unused server action that uses `RESEND_API_KEY` / `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` with a mailto fallback and dev logging. Don't assume the form posts to it.
+- Next.js 16 specifics: `next.config.ts` enables `cacheComponents`, `partialPrefetching`, and a Turbopack Tailwind CSS rule. Layout props use generated types (`LayoutProps<"/">`). `next/image` is used with the `preload` prop in `hero-image.tsx`; check the Next 16 docs before using older patterns.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
