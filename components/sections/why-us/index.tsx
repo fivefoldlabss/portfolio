@@ -12,16 +12,16 @@ import ChipList from "./chip-list";
 import TeamButtons from "./team-buttons";
 
 const TILES = [
-  { icon: FileText, label: "Brand Narrative" },
-  { icon: Search, label: "Audience Insight" },
-  { icon: Layers, label: "Design Layers" },
-  { icon: Palette, label: "Visual Craft" },
+  { icon: FileText, label: "Your Vision" },
+  { icon: Search, label: "Understanding Needs" },
+  { icon: Layers, label: "Thoughtful Solutions" },
+  { icon: Palette, label: "Meaningful Results" },
 ] as const;
 
 const FILES = [
-  "TypeScript",
-  "Modular Components",
-  "Performance Budget",
+  "Your Ideas, Our Execution",
+  "Built Around Your Goals",
+  "Designed to Grow With You",
 ] as const;
 
 export default function WhyUs() {
@@ -31,13 +31,15 @@ export default function WhyUs() {
         <div className="max-w-4xl mx-auto text-left sm:text-center flex flex-col items-start sm:items-center mb-16">
           <Reveal>
             <Heading as="h2" className="font-bold leading-tight tracking-tight">
-              Built Differently. Crafted Carefully.
+              Your Vision. Our Commitment.
             </Heading>
           </Reveal>
           <Reveal delay={MOTION.stagger}>
             <Subheading className="text-left sm:text-center max-w-3xl">
-              An uncompromising approach to digital craftsmanship, speed, and
-              meaningful brand storytelling.
+              Every great digital solution starts with an idea. We take the time
+              to understand your vision, work alongside you, and bring your
+              ideas to life through thoughtful design, development, and
+              technology tailored to your goals.
             </Subheading>
           </Reveal>
         </div>
@@ -54,13 +56,14 @@ export default function WhyUs() {
               <ChipList />
               <div>
                 <h3 className="font-istok text-2xl leading-tight text-white">
-                  Lightning Fast
+                  Built Around
                   <br />
-                  Performance
+                  Your Vision
                 </h3>
                 <p className="mt-3 text-xs leading-relaxed text-neutral-400">
-                  Optimized with Next.js App Router and Turbopack for instant
-                  page transitions and superior core web vitals.
+                  Your ideas shape everything we do. From the initial concept to
+                  the final product, we focus on understanding what you envision
+                  and bringing it to life through tailored digital solutions.
                 </p>
                 <BentoButton className="mt-4 rounded-full px-4 py-2 text-[11px] font-medium hover:bg-neutral-700 hover:ring-1 hover:ring-white/30">
                   Learn more
@@ -77,7 +80,7 @@ export default function WhyUs() {
                     key={label}
                     className={cn(
                       "rounded-lg border border-neutral-200 bg-white/70 p-2 flex flex-col gap-2 text-[10px]",
-                      SURFACE_SHADOW
+                      SURFACE_SHADOW,
                     )}
                   >
                     <Icon
@@ -90,11 +93,12 @@ export default function WhyUs() {
               </div>
               <div>
                 <h3 className="font-istok text-base leading-tight">
-                  Uncompromising Craft &amp; Story
+                  Understanding Before Execution
                 </h3>
                 <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-neutral-600">
-                  We translate your core values into immersive, audience-focused
-                  digital experiences that leave a lasting impression.
+                  We listen, ask the right questions, and understand your
+                  business, audience, and expectations before turning your
+                  requirements into meaningful digital experiences.
                 </p>
               </div>
             </div>
@@ -107,24 +111,23 @@ export default function WhyUs() {
             <div className="flex flex-col h-full justify-between gap-5 lg:flex-row lg:items-end">
               <div>
                 <h3 className="font-istok text-2xl leading-tight text-white">
-                  Five Senior
-                  <br />
-                  Developers
+                  One Shared Vision.
                 </h3>
                 <p className="mt-2 max-w-xs text-[11px] leading-relaxed text-neutral-400">
-                  You work directly with a tight-knit team of five elite
-                  creators and engineers dedicated to your success.
+                  We&apos;re a team of four developers combining diverse skills
+                  to bring your ideas to life through thoughtful digital
+                  solutions.
                 </p>
               </div>
               <div
                 className={cn(
-                  "w-full max-w-[250px] rounded-xl bg-neutral-200 p-3 text-neutral-900",
-                  SURFACE_SHADOW
+                  "w-full max-w-62.5 rounded-xl bg-neutral-200 p-3 text-neutral-900",
+                  SURFACE_SHADOW,
                 )}
               >
                 <p className="text-[11px] leading-relaxed">
-                  No significant deviations from the plan. Every detail is
-                  approved before we ship.
+                  Clear communication, collaborative decisions, and a shared
+                  commitment to delivering what you envisioned.
                 </p>
                 <TeamButtons />
               </div>
@@ -137,23 +140,21 @@ export default function WhyUs() {
                 <div className="w-1/2 space-y-1 text-[10px] leading-relaxed text-neutral-400">
                   {Array.from({ length: 6 }).map((_, index) => (
                     <p key={index}>
-                      Effortless hand-off, precise typography, harmonious
-                      palettes, seamless light and dark modes, and a system
-                      built to scale.
+                      Thoughtful planning, creative problem-solving, reliable
+                      development, seamless experiences, and digital solutions
+                      shaped around your ideas.
                     </p>
                   ))}
                 </div>
               </div>
               <div className="relative">
                 <h3 className="font-istok text-2xl leading-tight">
-                  Impeccable
-                  <br />
-                  Design System
+                  Ideas to Reality
                 </h3>
                 <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-neutral-600">
-                  Custom-tailored typography, harmonious color palettes, and
-                  seamless light/dark mode support built natively with Tailwind
-                  CSS v4.
+                  Whether it&apos;s a website, web application, or custom
+                  digital solution, we bring together design and development to
+                  transform your vision into reality.
                 </p>
               </div>
             </div>
@@ -162,15 +163,16 @@ export default function WhyUs() {
           <BentoCard className="min-h-72 lg:min-h-0 lg:col-span-2 p-5">
             <div className="flex flex-col h-full justify-between gap-3">
               <p className="text-[11px] leading-relaxed text-neutral-600">
-                Production-grade code architecture, robust type safety with
-                TypeScript, and maintainable modular components designed to grow
-                effortlessly with your business.
+                We build digital solutions with clean code, scalable
+                architecture, and modern development practices, creating a
+                reliable foundation that can evolve alongside your business and
+                future ambitions.
               </p>
               <BentoButton
                 tone="dark"
                 className="w-full rounded-md border border-neutral-300 py-2 text-[11px]"
               >
-                Built to endure
+                Built Around You
               </BentoButton>
               <div className="space-y-2">
                 {FILES.map((file) => (
@@ -178,7 +180,7 @@ export default function WhyUs() {
                     key={file}
                     className={cn(
                       "flex items-center justify-between rounded-md border border-neutral-200 px-3 py-2 text-[10px]",
-                      SURFACE_SHADOW
+                      SURFACE_SHADOW,
                     )}
                   >
                     <span className="flex items-center gap-2">
