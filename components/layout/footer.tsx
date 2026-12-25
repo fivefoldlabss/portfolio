@@ -20,7 +20,7 @@ export default function Footer() {
             <div className="md:col-span-6 flex flex-col items-start gap-2 p-7">
               <Link href="/" aria-label="Five Folds home">
                 <Image
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="Five Folds"
                   width={80}
                   height={40}

@@ -18,6 +18,6 @@ export function LogoIcon(
   props: Omit<React.ComponentProps<typeof Image>, "src" | "alt">
 ) {
   return (
-    <Image src="/logo.png" alt="" width={72} height={72} {...props} />
+    <Image src="/logo.webp" alt="" width={72} height={72} {...props} />
   );
 }

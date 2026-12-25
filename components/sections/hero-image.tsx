@@ -31,7 +31,7 @@ export default function HeroImage() {
       )}
     >
       <Image
-        src="/hero-image.png"
+        src="/hero-image.webp"
         alt="Five Folds Studio Showcase"
         fill
         sizes="(max-width: 1280px) 100vw, 1216px"
