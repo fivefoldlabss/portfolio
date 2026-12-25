@@ -15,7 +15,7 @@ export default function Hero() {
     <div className="relative overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
-          src="/hero-background.png"
+          src="/hero-background.webp"
           alt="Studio background"
           fill
           sizes="100vw"
