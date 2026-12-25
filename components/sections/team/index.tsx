@@ -9,7 +9,7 @@ import TeamCard, { type TeamMember } from "./team-card";
 const TEAM: TeamMember[] = [
   {
     name: "Rishav Raj",
-    image: "/team/rishav-raj.png",
+    image: "/team/rishav-raj.webp",
     role: "Design Engineer",
     quote:
       "I set the visual direction and sweat the details: type, spacing, motion, and the system that keeps it all coherent as the product grows.",
@@ -19,7 +19,7 @@ const TEAM: TeamMember[] = [
   },
   {
     name: "Saumya Rai",
-    image: "/team/saumya.png",
+    image: "/team/saumya.webp",
     role: "Blockchain Developer",
     quote:
       "I work where trust has to be verifiable: smart contracts, wallet flows, and on-chain logic that stays predictable when real value moves through it.",
@@ -27,7 +27,7 @@ const TEAM: TeamMember[] = [
   },
   {
     name: "Shaikh Mohammed Junaid Nawaz",
-    image: "/team/jjnawaz.png",
+    image: "/team/jjnawaz.webp",
     role: "Full Stack Engineer",
     quote:
       "I build the quiet machinery behind the site: fast data flows, dependable integrations, and structure that still makes sense a year from now.",
@@ -36,7 +36,7 @@ const TEAM: TeamMember[] = [
   },
   {
     name: "Rajat Chhabra",
-    image: "/team/rajat.png",
+    image: "/team/rajat.webp",
     role: "Product Engineer",
     quote:
       "I turn designs into fast, accessible pages: pixel-faithful interfaces, clean component structure, and the performance work that keeps everything feeling instant on any device.",
